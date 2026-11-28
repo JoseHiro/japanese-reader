@@ -29,22 +29,6 @@ function J({ text }: { text: string }) {
 // drill below and reveals the answer there. Revealing an answer also
 // inlines it into the script so the whole conversation can be re-read.
 
-const bookmarkKey = (u: User) => `yomu-practice-${u.id}-bookmarks`;
-
-function loadSet(key: string): Set<string> {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return new Set();
-    return new Set(JSON.parse(raw) as string[]);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveSet(key: string, set: Set<string>) {
-  localStorage.setItem(key, JSON.stringify([...set]));
-}
-
 const CIRCLED = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫"];
 function circled(n: number): string {
   return CIRCLED[n] ?? "(" + n + ")";
@@ -182,15 +166,11 @@ function DrillCard({
   number,
   revealed,
   onToggle,
-  bookmarked,
-  onBookmarkToggle,
 }: {
   blank: Blank;
   number: number;
   revealed: boolean;
   onToggle: () => void;
-  bookmarked: boolean;
-  onBookmarkToggle: () => void;
 }) {
   return (
     <div className="pr-drill" id={drillDomId(blank.id)}>
@@ -208,14 +188,6 @@ function DrillCard({
             <span className="pr-drill-intent"><J text={blank.intent} /></span>
           )}
         </div>
-        <button
-          className={"pr-bookmark" + (bookmarked ? " on" : "")}
-          onClick={onBookmarkToggle}
-          title="ブックマーク"
-          aria-pressed={bookmarked}
-        >
-          {bookmarked ? "★" : "☆"}
-        </button>
       </div>
 
       <RuleChips rules={blank.rules} />
@@ -236,15 +208,7 @@ function DrillCard({
   );
 }
 
-function ChallengeCard({
-  challenge,
-  bookmarked,
-  onBookmarkToggle,
-}: {
-  challenge: Challenge;
-  bookmarked: boolean;
-  onBookmarkToggle: () => void;
-}) {
+function ChallengeCard({ challenge }: { challenge: Challenge }) {
   const [revealed, setRevealed] = useState(false);
   return (
     <div className="pr-challenge" id={"drill-" + challenge.id}>
@@ -264,14 +228,6 @@ function ChallengeCard({
             <span className="pr-challenge-title"><J text={challenge.title} /></span>
           )}
         </div>
-        <button
-          className={"pr-bookmark" + (bookmarked ? " on" : "")}
-          onClick={onBookmarkToggle}
-          title="ブックマーク"
-          aria-pressed={bookmarked}
-        >
-          {bookmarked ? "★" : "☆"}
-        </button>
       </div>
       {challenge.promptEn ? (
         <>
@@ -518,10 +474,7 @@ function LessonPage({
   onExit: () => void;
   subTab?: string;
 }) {
-  const [bookmarks, setBookmarks] = useState<Set<string>>(() => loadSet(bookmarkKey(user)));
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
-
-  useEffect(() => saveSet(bookmarkKey(user), bookmarks), [bookmarks, user]);
 
   // Reset reveals when the lesson changes.
   useEffect(() => setRevealed(new Set()), [lesson.id]);
@@ -537,14 +490,6 @@ function LessonPage({
     return () => window.removeEventListener("keydown", onKey);
   }, [onExit]);
 
-  function toggleBookmark(id: string) {
-    setBookmarks((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
   function toggleRevealed(id: string) {
     setRevealed((prev) => {
       const next = new Set(prev);
@@ -573,10 +518,8 @@ function LessonPage({
 
   return (
     <div className="pr-page">
+      {/* Back to the list is the left sidebar (or Esc), so no button here. */}
       <div className="pr-toolbar">
-        <button className="pr-mini" onClick={onExit}>
-          ← レッスン一覧
-        </button>
         <span className="pr-progress">{lessonMeta(lesson)}</span>
       </div>
 
@@ -602,7 +545,7 @@ function LessonPage({
               <div className="pr-prep">
                 {(lesson.warmup.grammar?.length || lesson.target) && (
                   <div className="pr-warmup-row">
-                    <span className="pr-warmup-label">🎯 文法</span>
+                    <span className="pr-warmup-label">文法</span>
                     <span className="pr-rule-items">
                       {(lesson.warmup.grammar ?? [lesson.target!]).map((g, i) => (
                         <span className="pr-chip pr-chip-accent" key={i}><J text={g} /></span>
@@ -612,7 +555,7 @@ function LessonPage({
                 )}
                 {lesson.warmup.vocab && (
                   <div className="pr-warmup-row">
-                    <span className="pr-warmup-label">🔤 語</span>
+                    <span className="pr-warmup-label">語</span>
                     <span className="pr-rule-items">
                       {lesson.warmup.vocab.map((v, i) => (
                         <span className="pr-chip" key={i}><J text={v} /></span>
@@ -621,7 +564,7 @@ function LessonPage({
                   </div>
                 )}
                 {lesson.warmup.tip && (
-                  <p className="pr-warmup-tip">💡 <J text={lesson.warmup.tip} /></p>
+                  <p className="pr-warmup-tip"><J text={lesson.warmup.tip} /></p>
                 )}
               </div>
             ) : (
@@ -745,8 +688,6 @@ function LessonPage({
             number={number}
             revealed={revealed.has(blank.id)}
             onToggle={() => toggleRevealed(blank.id)}
-            bookmarked={bookmarks.has(blank.id)}
-            onBookmarkToggle={() => toggleBookmark(blank.id)}
           />
         ))}
 
@@ -756,12 +697,7 @@ function LessonPage({
               {blanks.length > 0 ? label("追加チャレンジ", "Bonus challenges") : label("課題", "Tasks")}
             </h3>
             {lesson.challenges.map((c) => (
-              <ChallengeCard
-                key={c.id}
-                challenge={c}
-                bookmarked={bookmarks.has(c.id)}
-                onBookmarkToggle={() => toggleBookmark(c.id)}
-              />
+              <ChallengeCard key={c.id} challenge={c} />
             ))}
           </>
         )}
@@ -793,7 +729,6 @@ export function Practice({
     setInternalOpenId(id);
     onOpenLesson?.(id);
   };
-  const bookmarks = loadSet(bookmarkKey(user));
 
   const openLesson = openLessonId
     ? LESSONS.find((l) => l.id === openLessonId)
@@ -833,11 +768,6 @@ export function Practice({
     <FuriCtx.Provider value={showFurigana}>
     <div className="pr-list">
       {lessonsForUser(user).map((l) => {
-        const allIds = [
-          ...l.turns.filter((t) => t.speaker === "student").map((t) => (t as { blank: Blank }).blank.id),
-          ...(l.challenges?.map((c) => c.id) ?? []),
-        ];
-        const starCount = allIds.filter((id) => bookmarks.has(id)).length;
         return (
           <button
             key={l.id}
@@ -848,7 +778,6 @@ export function Practice({
             <span className="pr-lesson-goal">🎯 <J text={l.goal} /></span>
             <span className="pr-lesson-meta">
               {lessonMeta(l)}
-              {starCount > 0 && ` ・ ⭐ ${starCount}`}
             </span>
           </button>
         );
