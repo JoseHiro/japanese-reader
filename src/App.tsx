@@ -28,6 +28,8 @@ import {
   IconTranslate,
   IconChevronLeft,
   IconChevronRight,
+  IconSearch,
+  IconX,
   IconHelp,
   IconGrammarQuiz,
   IconFlashcards,
@@ -395,6 +397,15 @@ export default function App() {
   const readable = useMemo(() => [...sortedArticles, ...sortedPods], [sortedArticles, sortedPods]);
   const [libraryTab, setLibraryTab] = useState<"articles" | "pod" | "lessons">("articles");
   const libraryList = libraryTab === "pod" ? sortedPods : sortedArticles;
+  // Sidebar search: matches title, subtitle and body text.
+  const [libraryQuery, setLibraryQuery] = useState("");
+  const shownLibrary = useMemo(() => {
+    const q = libraryQuery.trim().toLowerCase();
+    if (!q) return libraryList;
+    return libraryList.filter((a) =>
+      [a.title, a.subtitle ?? "", a.text].some((f) => f.toLowerCase().includes(q)),
+    );
+  }, [libraryList, libraryQuery]);
   const isPodArticle = (a: Article) => sortedPods.some((p) => p.id === a.id);
   const isPod = !!article && isPodArticle(article);
   // Pod101 transcripts only have the reading tabs.
@@ -1154,6 +1165,24 @@ export default function App() {
         ) : (
           <nav className="article-list">
             {libraryTabs ?? <span className="list-label">記事</span>}
+            {libraryList.length > 0 && (
+              <label className="library-search">
+                <IconSearch />
+                <input
+                  type="search"
+                  placeholder="記事を検索"
+                  aria-label="記事を検索"
+                  value={libraryQuery}
+                  onChange={(e) => setLibraryQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Escape" && setLibraryQuery("")}
+                />
+                {libraryQuery && (
+                  <button type="button" aria-label="検索をクリア" onClick={() => setLibraryQuery("")}>
+                    <IconX />
+                  </button>
+                )}
+              </label>
+            )}
             {libraryList.length === 0 && (
               <p className="empty-library">
                 {libraryTab === "pod"
@@ -1161,7 +1190,10 @@ export default function App() {
                   : `${user.displayName} さんの記事はまだありません。`}
               </p>
             )}
-            {libraryList.map((a) => (
+            {libraryList.length > 0 && shownLibrary.length === 0 && (
+              <p className="empty-library">「{libraryQuery.trim()}」に一致する記事はありません。</p>
+            )}
+            {shownLibrary.map((a) => (
               <button
                 key={a.id}
                 className={"article-item" + (article?.id === a.id ? " active" : "")}

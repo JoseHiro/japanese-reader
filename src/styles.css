@@ -77,7 +77,7 @@ body {
 }
 
 .app {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 24px 64px;
 }
@@ -91,7 +91,7 @@ body {
   box-shadow: 0 2px 14px rgba(60, 40, 120, 0.18);
 }
 .header-inner {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 15px 24px;
   display: flex;
@@ -275,20 +275,32 @@ body {
 
 .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
 
-.article-list { display: flex; flex-direction: column; gap: 6px; }
+.article-list { display: flex; flex-direction: column; gap: 2px; }
 .list-label {
   font-size: 12px; letter-spacing: .03em;
   color: var(--text-muted); margin-bottom: 4px;
 }
 .article-item {
+  position: relative;
   display: flex; flex-direction: column; gap: 2px;
   text-align: left; width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 10px;
-  background: var(--surface-2); color: var(--text); cursor: pointer;
+  padding: 10px 12px 10px 14px;
+  border: 0; border-radius: 10px;
+  background: transparent; color: var(--text); cursor: pointer;
+  font: inherit;
+  transition: background .15s ease;
 }
-.article-item:hover { border-color: var(--accent); }
-.article-item.active { background: var(--accent-bg); border-color: var(--accent); }
+.article-item:hover { background: var(--surface); }
+.article-item.active { background: var(--accent-bg); }
+/* Accent bar on the open item. */
+.article-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 10px; bottom: 10px;
+  width: 3px; border-radius: 3px;
+  background: var(--accent);
+}
+.article-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ai-title { font-size: 14px; font-weight: 500; line-height: 1.35; }
 .new-badge {
   display: inline-block;
@@ -299,7 +311,10 @@ body {
   vertical-align: middle; text-transform: uppercase;
 }
 .article-item.active .ai-title { color: var(--accent); }
-.ai-sub { font-size: 12px; color: var(--text-muted); line-height: 1.3; }
+.ai-sub {
+  font-size: 12px; color: var(--text-muted); line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .ai-date { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
 /* Quiz toolbar (holds the "参照" toggle button above quiz cards) */
@@ -2467,3 +2482,43 @@ button.pr-drill-main-clickable:hover { filter: brightness(1.03); }
 .jlpt-en { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); font-style: italic; }
 .jlpt-source { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
 .jlpt-source a { color: inherit; }
+
+/* Sidebar article search. */
+.library-search {
+  display: flex; align-items: center; gap: 8px;
+  height: 34px;
+  margin: 4px 0 8px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: text;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.library-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.library-search svg { width: 15px; height: 15px; flex: none; display: block; }
+.library-search input {
+  flex: 1; min-width: 0;
+  border: 0; outline: none; background: transparent;
+  font: inherit; font-size: 13px; color: var(--text);
+}
+.library-search input::-webkit-search-cancel-button { display: none; }
+.library-search button {
+  display: grid; place-items: center;
+  width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 6px;
+  background: transparent; color: var(--text-muted); cursor: pointer;
+}
+.library-search button:hover { background: var(--surface); color: var(--text); }
+.library-search button svg { width: 13px; height: 13px; }
+
+/* Wide screens: use the extra width as breathing room around the text. */
+@media (min-width: 1200px) {
+  .layout { gap: 48px; }
+  .sidebar:not(.collapsed) { width: 264px; }
+  .tab-rail { width: 150px; }
+}
