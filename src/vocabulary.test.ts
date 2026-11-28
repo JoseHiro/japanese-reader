@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  AARON_VOCAB,
   ARTEM_VOCAB,
   vocabForPool,
   vocabByMonth,
@@ -38,6 +39,26 @@ describe("Artem vocab pool", () => {
     for (const w of required) {
       expect(words, w).toContain(w);
     }
+  });
+});
+
+describe("Aaron vocab pool", () => {
+  it("has word, reading, English and a month on every entry", () => {
+    expect(AARON_VOCAB.length).toBeGreaterThan(200);
+    for (const v of AARON_VOCAB) {
+      expect(v.reading, v.word).toBeTruthy();
+      expect(v.meaningEn, v.word).toBeTruthy();
+      expect(v.month, v.word).toMatch(/^\d{4}-\d{2}$/);
+    }
+  });
+
+  it("lists each word once", () => {
+    const words = AARON_VOCAB.map((v) => v.word);
+    expect(words.filter((w, i) => words.indexOf(w) !== i)).toEqual([]);
+  });
+
+  it("is registered as the \"aaron\" pool", () => {
+    expect(vocabForPool("aaron")).toBe(AARON_VOCAB);
   });
 });
 

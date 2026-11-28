@@ -27,12 +27,18 @@ export interface User {
    */
   tobiraCurrent?: number;
   /**
+   * Last grammar item (`n` in src/data/tobira-grammar.json) of
+   * `tobiraCurrent` the user has covered. Items after it are not yet
+   * fair game in their articles. Informational, like `targetGrammar`.
+   */
+  tobiraCurrentItem?: number;
+  /**
    * Last chapter whose grammar is fair game for review in this user's
    * quizzes (typically `tobiraCurrent - 1`).
    */
   tobiraReviewUpTo?: number;
   /**
-   * Vocab pool id from `./vocabulary.ts` (currently only "artem"). Drives
+   * Vocab pool id from `./vocabulary.ts` ("artem", "aaron"). Drives
    * the flashcard tab and biases cloze distractors.
    */
   vocabPoolId?: string;
@@ -90,6 +96,16 @@ export const USERS: User[] = [
     articleIds: ["tabi-hakone-onsen"],
     jlptGrammarLevel: "N2",
     lessonIds: ["hakone-practice"],
+  },
+  {
+    // Studying 上級へのとびら; reached 第3課 #8 (～をしている；～をしたNoun).
+    id: "aaron",
+    displayName: "Aaron",
+    articleIds: ["aaron-godzilla", "aaron-kosodate"],
+    tobiraCurrent: 3,
+    tobiraCurrentItem: 8,
+    tobiraReviewUpTo: 2,
+    vocabPoolId: "aaron",
   },
 ];
 

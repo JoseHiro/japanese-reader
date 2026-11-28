@@ -5353,4 +5353,475 @@ DJマキコ：それでは、また。`,
       ],
     },
   },
+  {
+    id: "aaron-godzilla",
+    title: "ゴジラの70年",
+    subtitle: "怪獣映画の歴史",
+    date: "2026-11-28",
+    text: `日本の怪獣と言えば、やはりゴジラでしょう。ゴジラは、恐竜のような姿をした、口から熱線を吐く怪獣です。1954年に最初の映画が作られてから70年以上、日本だけでなく世界中の人に愛されてきました。
+
+最初の『ゴジラ』は、子ども向けの映画ではなく、とても暗い映画でした。当時の日本人にとって、戦争や核爆弾の記憶はまだ新しいものでした。それに、同じ年には、アメリカの水爆実験のために、日本の漁船の人たちが病気になる事件も起きていました。映画の中のゴジラは、核実験で目を覚まし、首都・東京を壊す怪獣として描かれています。つまり、ゴジラというのは、人間が作った恐ろしい力のことだったのです。
+
+撮影の方法も、今とは大きく違いました。CGがない時代だったので、俳優がゴムでできた重い着ぐるみを着て、小さく作った町の中を歩きました。中に入る俳優は、暑さや重さに耐えながら演技をしなければなりませんでした。こうして、怪獣映画という新しいジャンルが生まれたのです。
+
+1960年代に入ると、ゴジラは他の怪獣と戦い始め、子どもたちのヒーローとして人気が出るようになりました。怖い怪獣だったゴジラが、町を守る味方になったのです。そのため、ゴジラのイメージは世代によって違うと言われています。
+
+最近では、2016年の『シン・ゴジラ』が、政府の会議の様子をリアルに表現したことで知られています。そして2023年の『ゴジラ-1.0』は、ハリウッド映画よりずっと少ない予算で作られましたが、アカデミー賞の視覚効果賞を取りました。日本映画としては初めての受賞で、字幕で見たアメリカの観客の間でも評判になりました。
+
+これからゴジラを見るなら、まず1954年の白黒の映画がおすすめです。ただ、小さい子どもと一緒に見るなら、あまり怖くない1960年代の作品のほうがいいかもしれません。`,
+    targetGrammar: [
+      "tobira-1-1", // Nでできる
+      "tobira-1-2", // Adj-stem＋さ
+      "tobira-1-3", // Nのように
+      "tobira-1-4", // 〜で知られている
+      "tobira-1-8", // V-masu始める
+      "tobira-1-10", // 〜と言われている
+      "tobira-1-11", // 〜と言えば
+      "tobira-1-13", // 〜というのは〜のこと
+      "tobira-1-14", // 〜だけでなく〜も
+      "tobira-2-1", // 〜なければならない
+      "tobira-2-4", // Nにとって
+      "tobira-2-7", // 〜ため(に) reason
+      "tobira-2-11", // 〜ようになる
+      "tobira-2-15", // AではなくB
+      "tobira-3-4", // それに
+      "tobira-3-5", // 〜なら
+      "tobira-3-6", // 〜として
+      "tobira-3-8", // 〜をしたN
+    ],
+    targetVocab: ["核爆弾", "首都", "撮影", "演技", "ジャンル", "世代", "表現", "予算", "効果", "字幕", "評判"],
+    annotations: {
+      "日本": { reading: "にほん", pos: "固有名詞", meaning: "Japan", readingOnly: true },
+      "怪獣": { reading: "かいじゅう", pos: "名詞", meaning: "(giant) monster; kaiju", note: "ゴジラのような、大きくて不思議な生き物。" },
+      "恐竜": { reading: "きょうりゅう", pos: "名詞", meaning: "dinosaur" },
+      "姿": { reading: "すがた", pos: "名詞", meaning: "figure; appearance; shape", note: "「〜をした姿」で見た目を説明する。" },
+      "熱線": { reading: "ねっせん", pos: "名詞", meaning: "heat ray", note: "ゴジラが口から吐く光のこと。" },
+      "吐く": { reading: "はく", pos: "動詞（五段）", meaning: "to breathe out; to spit; to vomit" },
+      "記憶": { reading: "きおく", pos: "名詞・する動詞", meaning: "memory" },
+      "核爆弾": { reading: "かくばくだん", pos: "名詞", meaning: "nuclear bomb", note: "広島・長崎に落とされたのは「原子爆弾（原爆）」。" },
+      "水爆実験": { reading: "すいばくじっけん", pos: "名詞", meaning: "hydrogen bomb test", note: "1954年3月、太平洋のビキニ環礁で行われた。" },
+      "漁船": { reading: "ぎょせん", pos: "名詞", meaning: "fishing boat", note: "「漁業」の「漁」＋「船」。" },
+      "事件": { reading: "じけん", pos: "名詞", meaning: "incident; case" },
+      "核実験": { reading: "かくじっけん", pos: "名詞", meaning: "nuclear test" },
+      "覚ます": { reading: "さます", pos: "動詞（五段）", meaning: "to wake (someone/something) up", note: "「目を覚ます」で「起きる・目がさめる」。" },
+      "首都": { reading: "しゅと", pos: "名詞", meaning: "capital (city)" },
+      "壊す": { reading: "こわす", pos: "動詞（五段）", meaning: "to destroy; to break" },
+      "描く": { reading: "えがく", pos: "動詞（五段）", meaning: "to depict; to portray", note: "「描かれる」で「（映画や本の中で）〜として表される」。" },
+      "恐ろしい": { reading: "おそろしい", pos: "形容詞", meaning: "terrifying; frightening", note: "「怖い」よりかたい言い方。" },
+      "撮影": { reading: "さつえい", pos: "名詞・する動詞", meaning: "filming; shooting" },
+      "俳優": { reading: "はいゆう", pos: "名詞", meaning: "actor" },
+      "着ぐるみ": { reading: "きぐるみ", pos: "名詞", meaning: "full-body costume; suit", note: "人が中に入って動かす、動物やキャラクターの衣装。" },
+      "耐える": { reading: "たえる", pos: "動詞（一段）", meaning: "to endure; to bear" },
+      "演技": { reading: "えんぎ", pos: "名詞・する動詞", meaning: "acting; performance" },
+      "ジャンル": { reading: "ジャンル", pos: "名詞", meaning: "genre" },
+      "戦う": { reading: "たたかう", pos: "動詞（五段）", meaning: "to fight" },
+      "味方": { reading: "みかた", pos: "名詞", meaning: "ally; someone on your side", note: "反対は「敵（てき）」。" },
+      "世代": { reading: "せだい", pos: "名詞", meaning: "generation" },
+      "政府": { reading: "せいふ", pos: "名詞", meaning: "government" },
+      "表現": { reading: "ひょうげん", pos: "名詞・する動詞", meaning: "expression; depiction" },
+      "予算": { reading: "よさん", pos: "名詞", meaning: "budget" },
+      "視覚効果賞": { reading: "しかくこうかしょう", pos: "名詞", meaning: "(Academy Award for) Best Visual Effects", note: "「視覚効果」は CG などの見た目の効果。" },
+      "受賞": { reading: "じゅしょう", pos: "名詞・する動詞", meaning: "winning an award" },
+      "字幕": { reading: "じまく", pos: "名詞", meaning: "subtitles" },
+      "観客": { reading: "かんきゃく", pos: "名詞", meaning: "audience" },
+      "評判": { reading: "ひょうばん", pos: "名詞", meaning: "reputation; talk of the town", note: "「評判になる」で「多くの人の間で話題になる」。" },
+      "白黒": { reading: "しろくろ", pos: "名詞", meaning: "black-and-white" },
+      "作品": { reading: "さくひん", pos: "名詞", meaning: "work (of art, film, etc.)" },
+    },
+    translations: {
+      "日本の怪獣と言えば、やはりゴジラでしょう。":
+        "Speaking of Japanese monsters, it has to be Godzilla.",
+      "ゴジラは、恐竜のような姿をした、口から熱線を吐く怪獣です。":
+        "Godzilla is a monster shaped like a dinosaur that breathes a heat ray from its mouth.",
+      "1954年に最初の映画が作られてから70年以上、日本だけでなく世界中の人に愛されてきました。":
+        "For more than 70 years since the first film was made in 1954, it has been loved not only in Japan but by people all over the world.",
+      "最初の『ゴジラ』は、子ども向けの映画ではなく、とても暗い映画でした。":
+        "The first \"Godzilla\" wasn't a film for children; it was a very dark film.",
+      "当時の日本人にとって、戦争や核爆弾の記憶はまだ新しいものでした。":
+        "For the Japanese people of the time, the memory of the war and the nuclear bombs was still fresh.",
+      "それに、同じ年には、アメリカの水爆実験のために、日本の漁船の人たちが病気になる事件も起きていました。":
+        "On top of that, that same year there was an incident in which the crew of a Japanese fishing boat fell ill because of an American hydrogen bomb test.",
+      "映画の中のゴジラは、核実験で目を覚まし、首都・東京を壊す怪獣として描かれています。":
+        "In the film, Godzilla is portrayed as a monster awakened by nuclear testing that destroys the capital, Tokyo.",
+      "つまり、ゴジラというのは、人間が作った恐ろしい力のことだったのです。":
+        "In other words, Godzilla stood for the terrifying power that humans had created.",
+      "撮影の方法も、今とは大きく違いました。":
+        "The way it was filmed was also very different from today.",
+      "CGがない時代だったので、俳優がゴムでできた重い着ぐるみを着て、小さく作った町の中を歩きました。":
+        "Since there was no CG back then, an actor wore a heavy rubber suit and walked through a miniature city.",
+      "中に入る俳優は、暑さや重さに耐えながら演技をしなければなりませんでした。":
+        "The actor inside had to perform while enduring the heat and the weight.",
+      "こうして、怪獣映画という新しいジャンルが生まれたのです。":
+        "And that's how a new genre, the monster movie, was born.",
+      "1960年代に入ると、ゴジラは他の怪獣と戦い始め、子どもたちのヒーローとして人気が出るようになりました。":
+        "In the 1960s, Godzilla started fighting other monsters and became popular as a hero for children.",
+      "怖い怪獣だったゴジラが、町を守る味方になったのです。":
+        "Godzilla, once a scary monster, had become an ally protecting the city.",
+      "そのため、ゴジラのイメージは世代によって違うと言われています。":
+        "That's why people say the image of Godzilla differs from generation to generation.",
+      "最近では、2016年の『シン・ゴジラ』が、政府の会議の様子をリアルに表現したことで知られています。":
+        "More recently, 2016's \"Shin Godzilla\" is known for its realistic portrayal of government meetings.",
+      "そして2023年の『ゴジラ-1.0』は、ハリウッド映画よりずっと少ない予算で作られましたが、アカデミー賞の視覚効果賞を取りました。":
+        "And 2023's \"Godzilla Minus One\" was made on a far smaller budget than Hollywood films, yet it won the Academy Award for Best Visual Effects.",
+      "日本映画としては初めての受賞で、字幕で見たアメリカの観客の間でも評判になりました。":
+        "It was the first win for a Japanese film, and it also became a hit among American audiences who watched it with subtitles.",
+      "これからゴジラを見るなら、まず1954年の白黒の映画がおすすめです。":
+        "If you're going to start watching Godzilla, I recommend beginning with the black-and-white 1954 film.",
+      "ただ、小さい子どもと一緒に見るなら、あまり怖くない1960年代の作品のほうがいいかもしれません。":
+        "But if you're watching with a small child, the less scary films from the 1960s might be better.",
+    },
+    translationPractice: [
+      "日本の怪獣と言えば、やはりゴジラでしょう。",
+      "ゴジラは、恐竜のような姿をした、口から熱線を吐く怪獣です。",
+      "最初の『ゴジラ』は、子ども向けの映画ではなく、とても暗い映画でした。",
+      "撮影の方法も、今とは大きく違いました。",
+      "中に入る俳優は、暑さや重さに耐えながら演技をしなければなりませんでした。",
+      "そのため、ゴジラのイメージは世代によって違うと言われています。",
+      "これからゴジラを見るなら、まず1954年の白黒の映画がおすすめです。",
+      "ただ、小さい子どもと一緒に見るなら、あまり怖くない1960年代の作品のほうがいいかもしれません。",
+    ],
+    quiz: {
+      cloze: [
+        { before: "当時の日本人にとって、戦争や", after: "の記憶はまだ新しいものでした。", options: ["核爆弾", "着ぐるみ", "字幕", "予算"], answer: 0, explanation: "「核爆弾」は nuclear bomb。戦争の記憶と一緒に出てくる言葉です。" },
+        { before: "映画の中のゴジラは、核実験で目を覚まし、", after: "・東京を壊す怪獣として描かれています。", options: ["首都", "政府", "世代", "観客"], answer: 0, explanation: "東京は日本の「首都」（capital）です。" },
+        { before: "", after: "の方法も、今とは大きく違いました。", options: ["撮影", "受賞", "評判", "表現"], answer: 0, explanation: "映画を撮ることを「撮影」といいます。" },
+        { before: "中に入る俳優は、暑さや重さに耐えながら", after: "をしなければなりませんでした。", options: ["演技", "撮影", "記憶", "予算"], answer: 0, explanation: "俳優が役になって動くことを「演技」といいます。" },
+        { before: "こうして、怪獣映画という新しい", after: "が生まれたのです。", options: ["ジャンル", "世代", "作品", "観客"], answer: 0, explanation: "映画や音楽の種類を「ジャンル」といいます。" },
+        { before: "そのため、ゴジラのイメージは", after: "によって違うと言われています。", options: ["世代", "首都", "予算", "字幕"], answer: 0, explanation: "生まれた年が近い人たちのグループを「世代」といいます。" },
+        { before: "ハリウッド映画よりずっと少ない", after: "で作られましたが、アカデミー賞の視覚効果賞を取りました。", options: ["予算", "観客", "評判", "演技"], answer: 0, explanation: "映画を作るために使えるお金を「予算」といいます。" },
+        { before: "字幕で見たアメリカの観客の間でも", after: "になりました。", options: ["評判", "表現", "味方", "記憶"], answer: 0, explanation: "「評判になる」で、多くの人の間で話題になることです。" },
+      ],
+      grammarChoice: [
+        {
+          translation: "Speaking of Japanese monsters, it has to be Godzilla.",
+          before: "日本の怪獣",
+          after: "、やはりゴジラでしょう。",
+          options: ["と言えば", "にとって", "として", "なら"],
+          answer: 0,
+          grammarKey: "tobira-1-11",
+          explanation: "Xと言えば = \"speaking of X\": it brings up the first thing that comes to mind.",
+        },
+        {
+          translation: "Godzilla is a monster shaped like a dinosaur that breathes a heat ray.",
+          before: "ゴジラは、恐竜のような姿",
+          after: "、口から熱線を吐く怪獣です。",
+          options: ["をした", "にした", "がした", "でした"],
+          answer: 0,
+          grammarKey: "tobira-3-8",
+          explanation: "〜をしたN describes what something looks like: 恐竜のような姿をした怪獣 = a monster shaped like a dinosaur.",
+        },
+        {
+          translation: "It has been loved not only in Japan but all over the world.",
+          before: "1954年に最初の映画が作られてから70年以上、日本",
+          after: "世界中の人に愛されてきました。",
+          options: ["だけでなく", "ではなく", "として", "の代わりに"],
+          answer: 0,
+          grammarKey: "tobira-1-14",
+          explanation: "AだけでなくBも = \"not only A but also B.\" ではなく would mean \"not A\" at all.",
+        },
+        {
+          translation: "For the Japanese of the time, the memory of the war was still fresh.",
+          before: "当時の日本人",
+          after: "、戦争や核爆弾の記憶はまだ新しいものでした。",
+          options: ["にとって", "として", "と言えば", "によって"],
+          answer: 0,
+          grammarKey: "tobira-2-4",
+          explanation: "Nにとって = \"for N / from N's point of view.\"",
+        },
+        {
+          translation: "In other words, Godzilla stood for the terrifying power humans had created.",
+          before: "つまり、ゴジラ",
+          after: "、人間が作った恐ろしい力のことだったのです。",
+          options: ["というのは", "と言えば", "にとって", "なら"],
+          answer: 0,
+          grammarKey: "tobira-1-13",
+          explanation: "XというのはYのことだ explains what X really means.",
+        },
+        {
+          translation: "An actor wore a heavy suit made of rubber.",
+          before: "CGがない時代だったので、俳優がゴム",
+          after: "重い着ぐるみを着て、小さく作った町の中を歩きました。",
+          options: ["でできた", "からできた", "として", "のような"],
+          answer: 0,
+          grammarKey: "tobira-1-1",
+          explanation: "Nでできた = \"made of N\" when you can see the material. から is for materials you can't see in the result (e.g. wine from grapes).",
+        },
+        {
+          translation: "Godzilla started fighting other monsters and became popular as a children's hero.",
+          before: "1960年代に入ると、ゴジラは他の怪獣と戦い始め、子どもたちのヒーロー",
+          after: "人気が出るようになりました。",
+          options: ["として", "にとって", "のように", "によって"],
+          answer: 0,
+          grammarKey: "tobira-3-6",
+          explanation: "Nとして = \"as N\" (in the role of N).",
+        },
+        {
+          translation: "If you're watching with a small child, the 1960s films might be better.",
+          before: "ただ、小さい子どもと一緒に見る",
+          after: "、あまり怖くない1960年代の作品のほうがいいかもしれません。",
+          options: ["なら", "ために", "として", "と言えば"],
+          answer: 0,
+          grammarKey: "tobira-3-5",
+          explanation: "〜なら gives advice for a situation: \"if you're going to ~, then ...\"",
+        },
+      ],
+      particle: [
+        { text: "日本［の］怪獣［と］言えば、やはりゴジラでしょう。", translation: "Speaking of Japanese monsters, it has to be Godzilla.", explanation: "の links two nouns (日本の怪獣). と quotes the topic in 〜と言えば." },
+        { text: "ゴジラ［は］、恐竜［の］ような姿［を］した、口［から］熱線［を］吐く怪獣です。", translation: "Godzilla is a monster shaped like a dinosaur that breathes a heat ray from its mouth.", explanation: "Nのような = \"like N.\" 姿をした uses を. から marks where something comes out from." },
+        { text: "当時［の］日本人［に］とって、戦争［や］核爆弾［の］記憶［は］まだ新しいものでした。", translation: "For the Japanese of the time, the memory of the war and the nuclear bombs was still fresh.", explanation: "にとって = \"for.\" や lists examples (war, bombs, and so on)." },
+        { text: "映画［の］中［の］ゴジラは、核実験［で］目［を］覚まし、首都・東京［を］壊す怪獣として描かれています。", translation: "In the film, Godzilla is portrayed as a monster awakened by nuclear testing that destroys Tokyo.", explanation: "で marks the cause (核実験で). 目を覚ます and 東京を壊す both take を." },
+        { text: "撮影［の］方法［も］、今［と］［は］大きく違いました。", translation: "The way it was filmed was also very different from today.", explanation: "も = \"also.\" 〜と違う = \"different from ~\"; とは adds contrast." },
+        { text: "中［に］入る俳優［は］、暑さ［や］重さ［に］耐えながら演技［を］しなければなりませんでした。", translation: "The actor inside had to perform while enduring the heat and the weight.", explanation: "中に入る: に marks where you go into. 〜に耐える = \"to endure ~\" takes に." },
+        { text: "1960年代［に］入ると、ゴジラ［は］他［の］怪獣［と］戦い始め、子どもたち［の］ヒーローとして人気［が］出るようになりました。", translation: "In the 1960s, Godzilla started fighting other monsters and became popular as a children's hero.", explanation: "〜と戦う = \"fight (with/against) ~.\" 人気が出る = \"become popular.\"" },
+        { text: "そのため、ゴジラ［の］イメージ［は］世代［に］よって違うと言われています。", translation: "That's why people say the image of Godzilla differs from generation to generation.", explanation: "Nによって違う = \"differs depending on N.\"" },
+      ],
+      rearrange: [
+        { translation: "Speaking of Japanese monsters, it has to be Godzilla.", chunks: ["日本の怪獣と", "言えば、", "やはり", "ゴジラでしょう"], grammarKey: "tobira-1-11", hint: "「〜と言えば」を使って" },
+        { translation: "It was not a film for children but a very dark film.", chunks: ["子ども向けの", "映画ではなく、", "とても暗い", "映画でした"], grammarKey: "tobira-2-15", hint: "「AではなくB」を使って" },
+        { translation: "The actor had to perform while enduring the heat.", chunks: ["俳優は", "暑さに", "耐えながら", "演技をしなければ", "なりませんでした"], grammarKey: "tobira-2-1", hint: "「〜なければならない」を使って" },
+        { translation: "Godzilla started fighting other monsters.", chunks: ["ゴジラは", "他の怪獣と", "戦い", "始めました"], grammarKey: "tobira-1-8", hint: "「V-masu始める」を使って" },
+      ],
+      reading: [
+        { question: "最初の『ゴジラ』は、どんな映画でしたか。", answer: "子ども向けではなく、とても暗い映画でした。戦争や核爆弾の記憶がまだ新しかったからです。", hints: ["子ども向け", "暗い", "戦争", "核爆弾", "記憶"] },
+        { question: "映画の中のゴジラは、どんな怪獣として描かれましたか。", answer: "核実験で目を覚まして、首都・東京を壊す怪獣として描かれました。", hints: ["核実験", "目を覚ます", "首都", "壊す"] },
+        { question: "CGがない時代、ゴジラはどうやって撮影されましたか。", answer: "俳優がゴムでできた重い着ぐるみを着て、小さく作った町の中を歩いて撮影されました。", hints: ["俳優", "ゴム", "着ぐるみ", "小さく作った町"] },
+        { question: "どうして、ゴジラのイメージは世代によって違うのですか。", answer: "1960年代から、怖い怪獣ではなく、子どもたちのヒーローになったからです。", hints: ["1960年代", "怖い", "ヒーロー", "味方"] },
+        { question: "小さい子どもと一緒に見るなら、どの作品がいいと書いてありますか。", answer: "あまり怖くない、1960年代の作品がいいと書いてあります。", hints: ["怖くない", "1960年代", "作品"] },
+      ],
+    },
+  },
+  {
+    id: "aaron-kosodate",
+    title: "日本の子育て",
+    subtitle: "保育園・里帰り出産・一人で通う小学生",
+    date: "2026-11-28",
+    text: `日本で子育てをする親にとって、大きな悩みの一つは保育園です。特に東京など大きな町では、保育園に入れない「待機児童」が多いと言われてきました。最近はかなり減りましたが、今でも住んでいる地域によって状況が違います。
+
+日本では、母親が出産のために実家に帰ることがあります。これは「里帰り出産」と呼ばれています。生まれたあとも、しばらくは自分の母親に子守やオムツ替えを手伝ってもらえるので、比較的楽だそうです。それに、出産したばかりの時期に家族がそばにいると、安心できます。一方、アメリカのようにベビーシッターを頼む家庭は、日本ではまだあまり多くありません。
+
+父親の子育ても変わってきました。昔は「子育ては母親の仕事」という価値観が典型的でしたが、今は育児休業を取る旦那さんも増えています。それでも、職場の同僚に迷惑をかけたくないという圧力を感じて、休みを取りにくい人も少なくないようです。
+
+子どもが小学校に入ると、ふつうは一人で歩いて学校に通うことになっています。黄色い帽子をかぶって、大きなランドセルを背負った1年生が朝の道を歩く姿は、日本ではよく見られる風景です。私立の小学校に通う子どもなら、6歳で一人で電車に乗ることもあります。
+
+学校では、勉強だけでなく、自分のことは自分でする力や、周りの人と協力する力など、社会的な成長も大切にされています。例えば、子どもたちは給食を運んだり、教室を掃除したりします。こうした雑用も、責任を学ぶための大切な機会だと考えられているのです。
+
+子育ての方法は、国や世代によって違います。日本で子育てをするなら、自分の国のやり方と比べて、いいと思うところを取り入れてみるのもいいかもしれません。`,
+    targetGrammar: [
+      "tobira-1-3", // Nのように
+      "tobira-1-6", // 〜ことがある
+      "tobira-1-7", // 〜によって違う
+      "tobira-1-10", // 〜と言われている
+      "tobira-1-14", // 〜だけでなく〜も
+      "tobira-2-2", // 〜など
+      "tobira-2-3", // 〜は〜の一つだ
+      "tobira-2-4", // Nにとって
+      "tobira-2-6", // 〜ため(に) purpose
+      "tobira-2-10", // Nが見られる
+      "tobira-3-4", // それに
+      "tobira-3-5", // 〜なら
+      "tobira-3-7", // 〜ことになっている
+    ],
+    targetVocab: ["子守", "オムツ", "ベビーシッター", "比較的", "楽", "価値観", "典型的", "旦那さん", "同僚", "圧力", "社会的", "成長", "雑用", "責任", "世代"],
+    annotations: {
+      "日本": { reading: "にほん", pos: "固有名詞", meaning: "Japan", readingOnly: true },
+      "子育て": { reading: "こそだて", pos: "名詞・する動詞", meaning: "raising children; parenting" },
+      "悩み": { reading: "なやみ", pos: "名詞", meaning: "worry; problem" },
+      "保育園": { reading: "ほいくえん", pos: "名詞", meaning: "daycare center; nursery school", note: "親が働いている家庭の0〜5歳の子どもをあずかる。幼稚園は3歳から。" },
+      "待機児童": { reading: "たいきじどう", pos: "名詞", meaning: "children on daycare waiting lists", note: "保育園に入りたくても、空きがなくて入れない子ども。" },
+      "地域": { reading: "ちいき", pos: "名詞", meaning: "area; region; local community" },
+      "状況": { reading: "じょうきょう", pos: "名詞", meaning: "situation; circumstances" },
+      "出産": { reading: "しゅっさん", pos: "名詞・する動詞", meaning: "childbirth; giving birth" },
+      "実家": { reading: "じっか", pos: "名詞", meaning: "one's parents' home", note: "結婚して家を出た人が、自分の生まれた家を呼ぶ言い方。" },
+      "里帰り出産": { reading: "さとがえりしゅっさん", pos: "名詞", meaning: "going back to one's parents' home to give birth", note: "出産の前後に母親の実家に帰り、近くの病院で産むこと。日本では珍しくない。" },
+      "子守": { reading: "こもり", pos: "名詞・する動詞", meaning: "babysitting; looking after children" },
+      "オムツ替え": { reading: "オムツがえ", pos: "名詞", meaning: "diaper change" },
+      "比較的": { reading: "ひかくてき", pos: "副詞", meaning: "relatively" },
+      "楽": { reading: "らく", pos: "形容動詞", meaning: "easy; comfortable" },
+      "時期": { reading: "じき", pos: "名詞", meaning: "period; time" },
+      "一方": { reading: "いっぽう", pos: "接続詞", meaning: "on the other hand" },
+      "ベビーシッター": { reading: "ベビーシッター", pos: "名詞", meaning: "babysitter" },
+      "家庭": { reading: "かてい", pos: "名詞", meaning: "household; family" },
+      "価値観": { reading: "かちかん", pos: "名詞", meaning: "values; sense of values" },
+      "典型的": { reading: "てんけいてき", pos: "形容動詞", meaning: "typical" },
+      "育児休業": { reading: "いくじきゅうぎょう", pos: "名詞", meaning: "childcare leave; parental leave", note: "短く「育休（いくきゅう）」とも言う。" },
+      "旦那さん": { reading: "だんなさん", pos: "名詞", meaning: "husband", note: "他の人の夫のことを言うとき、話し言葉でよく使う。" },
+      "職場": { reading: "しょくば", pos: "名詞", meaning: "workplace" },
+      "同僚": { reading: "どうりょう", pos: "名詞", meaning: "coworker" },
+      "迷惑": { reading: "めいわく", pos: "形容動詞", meaning: "trouble; inconvenience", note: "「迷惑をかける」で「人に困ることをする」。" },
+      "圧力": { reading: "あつりょく", pos: "名詞", meaning: "pressure" },
+      "通う": { reading: "かよう", pos: "動詞（五段）", meaning: "to commute; to go regularly (to school, work)" },
+      "背負う": { reading: "せおう", pos: "動詞（五段）", meaning: "to carry on one's back" },
+      "ランドセル": { reading: "ランドセル", pos: "名詞", meaning: "Japanese school backpack", note: "小学生が使う、かたくて四角いかばん。" },
+      "風景": { reading: "ふうけい", pos: "名詞", meaning: "scene; scenery" },
+      "私立": { reading: "しりつ", pos: "名詞", meaning: "private (school)", note: "公立（こうりつ）の反対。" },
+      "協力": { reading: "きょうりょく", pos: "名詞・する動詞", meaning: "cooperation" },
+      "社会的": { reading: "しゃかいてき", pos: "形容動詞", meaning: "social" },
+      "成長": { reading: "せいちょう", pos: "名詞・する動詞", meaning: "growth" },
+      "給食": { reading: "きゅうしょく", pos: "名詞", meaning: "school lunch", note: "学校で出る昼ごはん。子どもたちが自分で運んで配る。" },
+      "雑用": { reading: "ざつよう", pos: "名詞", meaning: "chores; odd jobs" },
+      "責任": { reading: "せきにん", pos: "名詞", meaning: "responsibility" },
+      "機会": { reading: "きかい", pos: "名詞", meaning: "opportunity; chance" },
+      "世代": { reading: "せだい", pos: "名詞", meaning: "generation" },
+      "取り入れる": { reading: "とりいれる", pos: "動詞（一段）", meaning: "to adopt; to take in" },
+    },
+    translations: {
+      "日本で子育てをする親にとって、大きな悩みの一つは保育園です。":
+        "For parents raising children in Japan, one of the big worries is daycare.",
+      "特に東京など大きな町では、保育園に入れない「待機児童」が多いと言われてきました。":
+        "Especially in big cities like Tokyo, it has long been said that many children are stuck on daycare waiting lists.",
+      "最近はかなり減りましたが、今でも住んでいる地域によって状況が違います。":
+        "The number has dropped a lot recently, but the situation still depends on where you live.",
+      "日本では、母親が出産のために実家に帰ることがあります。":
+        "In Japan, mothers sometimes go back to their parents' home to give birth.",
+      "これは「里帰り出産」と呼ばれています。":
+        "This is called \"satogaeri shussan.\"",
+      "生まれたあとも、しばらくは自分の母親に子守やオムツ替えを手伝ってもらえるので、比較的楽だそうです。":
+        "Even after the baby is born, their own mother can help with babysitting and diaper changes for a while, so I hear it's relatively easy.",
+      "それに、出産したばかりの時期に家族がそばにいると、安心できます。":
+        "Besides, it's reassuring to have family nearby right after giving birth.",
+      "一方、アメリカのようにベビーシッターを頼む家庭は、日本ではまだあまり多くありません。":
+        "On the other hand, families that hire babysitters, as in America, are still not very common in Japan.",
+      "父親の子育ても変わってきました。":
+        "Fathers' parenting has changed, too.",
+      "昔は「子育ては母親の仕事」という価値観が典型的でしたが、今は育児休業を取る旦那さんも増えています。":
+        "In the past, the view that \"raising kids is the mother's job\" was typical, but now more husbands are taking parental leave.",
+      "それでも、職場の同僚に迷惑をかけたくないという圧力を感じて、休みを取りにくい人も少なくないようです。":
+        "Even so, it seems quite a few find it hard to take time off because they feel pressure not to cause trouble for their coworkers.",
+      "子どもが小学校に入ると、ふつうは一人で歩いて学校に通うことになっています。":
+        "Once children start elementary school, they're normally expected to walk to school on their own.",
+      "黄色い帽子をかぶって、大きなランドセルを背負った1年生が朝の道を歩く姿は、日本ではよく見られる風景です。":
+        "First graders in yellow hats with big randoseru backpacks walking down the street in the morning are a common sight in Japan.",
+      "私立の小学校に通う子どもなら、6歳で一人で電車に乗ることもあります。":
+        "Children who go to private elementary schools sometimes even ride the train alone at age six.",
+      "学校では、勉強だけでなく、自分のことは自分でする力や、周りの人と協力する力など、社会的な成長も大切にされています。":
+        "At school, not only studying but also social growth is valued, such as being able to take care of yourself and cooperate with others.",
+      "例えば、子どもたちは給食を運んだり、教室を掃除したりします。":
+        "For example, children carry the school lunches and clean their classrooms.",
+      "こうした雑用も、責任を学ぶための大切な機会だと考えられているのです。":
+        "Even chores like these are seen as an important chance to learn responsibility.",
+      "子育ての方法は、国や世代によって違います。":
+        "Ways of raising children differ by country and by generation.",
+      "日本で子育てをするなら、自分の国のやり方と比べて、いいと思うところを取り入れてみるのもいいかもしれません。":
+        "If you're raising a child in Japan, it might be nice to compare with how it's done in your own country and adopt the parts you like.",
+    },
+    translationPractice: [
+      "日本で子育てをする親にとって、大きな悩みの一つは保育園です。",
+      "日本では、母親が出産のために実家に帰ることがあります。",
+      "それに、出産したばかりの時期に家族がそばにいると、安心できます。",
+      "父親の子育ても変わってきました。",
+      "子どもが小学校に入ると、ふつうは一人で歩いて学校に通うことになっています。",
+      "例えば、子どもたちは給食を運んだり、教室を掃除したりします。",
+      "子育ての方法は、国や世代によって違います。",
+      "日本で子育てをするなら、自分の国のやり方と比べて、いいと思うところを取り入れてみるのもいいかもしれません。",
+    ],
+    quiz: {
+      cloze: [
+        { before: "特に東京など大きな町では、保育園に入れない「", after: "」が多いと言われてきました。", options: ["待機児童", "里帰り出産", "育児休業", "ランドセル"], answer: 0, explanation: "保育園に入りたくても入れない子どもを「待機児童」といいます。" },
+        { before: "しばらくは自分の母親に", after: "やオムツ替えを手伝ってもらえるので、比較的楽だそうです。", options: ["子守", "雑用", "給食", "圧力"], answer: 0, explanation: "子どもの世話をすることを「子守」といいます。" },
+        { before: "子守やオムツ替えを手伝ってもらえるので、", after: "楽だそうです。", options: ["比較的", "典型的", "社会的", "一方"], answer: 0, explanation: "「比較的」は、他と比べると、という意味です。" },
+        { before: "昔は「子育ては母親の仕事」という", after: "が典型的でしたが、今は育児休業を取る旦那さんも増えています。", options: ["価値観", "風景", "状況", "機会"], answer: 0, explanation: "何が大切か、正しいかという考え方を「価値観」といいます。" },
+        { before: "今は育児休業を取る", after: "も増えています。", options: ["旦那さん", "ベビーシッター", "同僚", "1年生"], answer: 0, explanation: "育児休業を取る父親、つまり「旦那さん」（夫）が増えています。" },
+        { before: "職場の同僚に迷惑をかけたくないという", after: "を感じて、休みを取りにくい人も少なくないようです。", options: ["圧力", "責任", "成長", "悩み"], answer: 0, explanation: "人からの見えない力を「圧力」（pressure）といいます。" },
+        { before: "自分のことは自分でする力や、周りの人と協力する力など、", after: "な成長も大切にされています。", options: ["社会的", "比較的", "典型的", "私立"], answer: 0, explanation: "人と一緒に生活するための力なので「社会的な成長」です。" },
+        { before: "こうした", after: "も、責任を学ぶための大切な機会だと考えられているのです。", options: ["雑用", "風景", "給食", "地域"], answer: 0, explanation: "給食を運ぶ、掃除をするなどの細かい仕事を「雑用」といいます。" },
+      ],
+      grammarChoice: [
+        {
+          translation: "For parents raising children in Japan, one of the big worries is daycare.",
+          before: "日本で子育てをする親",
+          after: "、大きな悩みの一つは保育園です。",
+          options: ["にとって", "として", "によって", "なら"],
+          answer: 0,
+          grammarKey: "tobira-2-4",
+          explanation: "Nにとって = \"for N / from N's point of view.\"",
+        },
+        {
+          translation: "It has long been said that many children are on waiting lists.",
+          before: "特に東京など大きな町では、保育園に入れない「待機児童」が多い",
+          after: "。",
+          options: ["と言われてきました", "ことになっています", "ことがあります", "ようになりました"],
+          answer: 0,
+          grammarKey: "tobira-1-10",
+          explanation: "〜と言われている = \"it is said that ~.\" 〜てきた adds \"has been (for a long time).\"",
+        },
+        {
+          translation: "The situation still depends on where you live.",
+          before: "最近はかなり減りましたが、今でも住んでいる地域",
+          after: "状況が違います。",
+          options: ["によって", "にとって", "として", "のように"],
+          answer: 0,
+          grammarKey: "tobira-1-7",
+          explanation: "Nによって違う = \"differs depending on N.\"",
+        },
+        {
+          translation: "Mothers sometimes go back to their parents' home to give birth.",
+          before: "日本では、母親が出産のために実家に帰る",
+          after: "。",
+          options: ["ことがあります", "ことになっています", "ようになります", "と言われています"],
+          answer: 0,
+          grammarKey: "tobira-1-6",
+          explanation: "V-non-pastことがある = \"sometimes ~ / there are times when ~.\"",
+        },
+        {
+          translation: "Families that hire babysitters, as in America, are still not common in Japan.",
+          before: "一方、アメリカ",
+          after: "ベビーシッターを頼む家庭は、日本ではまだあまり多くありません。",
+          options: ["のように", "にとって", "として", "なら"],
+          answer: 0,
+          grammarKey: "tobira-1-3",
+          explanation: "Nのように = \"like N / as in N.\"",
+        },
+        {
+          translation: "Once children start elementary school, they're normally expected to walk to school alone.",
+          before: "子どもが小学校に入ると、ふつうは一人で歩いて学校に通う",
+          after: "。",
+          options: ["ことになっています", "ことがあります", "ようになりました", "と言われています"],
+          answer: 0,
+          grammarKey: "tobira-3-7",
+          explanation: "〜ことになっている = it is the rule or custom (decided by others), not your own choice.",
+        },
+        {
+          translation: "They're a common sight in Japan.",
+          before: "黄色い帽子をかぶって、大きなランドセルを背負った1年生が朝の道を歩く姿は、日本ではよく",
+          after: "風景です。",
+          options: ["見られる", "見せる", "見える", "見る"],
+          answer: 0,
+          grammarKey: "tobira-2-10",
+          explanation: "Nが見られる = \"N can be seen / is found\" (a common sight).",
+        },
+        {
+          translation: "If you're raising a child in Japan, it might be nice to adopt the parts you like.",
+          before: "日本で子育てをする",
+          after: "、自分の国のやり方と比べて、いいと思うところを取り入れてみるのもいいかもしれません。",
+          options: ["なら", "ために", "として", "にとって"],
+          answer: 0,
+          grammarKey: "tobira-3-5",
+          explanation: "〜なら gives advice for a situation: \"if you're (going to be) ~, then ...\"",
+        },
+      ],
+      particle: [
+        { text: "日本［で］子育て［を］する親［に］とって、大きな悩み［の］一つ［は］保育園です。", translation: "For parents raising children in Japan, one of the big worries is daycare.", explanation: "で marks where (in Japan). にとって = \"for.\" 〜の一つ = \"one of ~.\"" },
+        { text: "日本では、母親［が］出産［の］ために実家［に］帰ることがあります。", translation: "In Japan, mothers sometimes go back to their parents' home to give birth.", explanation: "Nのために = \"for the purpose of N.\" に marks the destination of 帰る." },
+        { text: "これ［は］「里帰り出産」［と］呼ばれています。", translation: "This is called \"satogaeri shussan.\"", explanation: "と quotes the name in 〜と呼ばれる (\"be called ~\")." },
+        { text: "一方、アメリカ［の］ようにベビーシッター［を］頼む家庭［は］、日本［で］［は］まだあまり多くありません。", translation: "On the other hand, families that hire babysitters, as in America, are still not common in Japan.", explanation: "Nのように = \"like N.\" では contrasts Japan with America." },
+        { text: "昔は「子育ては母親の仕事」という価値観［が］典型的でしたが、今［は］育児休業［を］取る旦那さん［も］増えています。", translation: "In the past, the view that raising kids is the mother's job was typical, but now more husbands take parental leave.", explanation: "が marks the subject of 典型的だ. は contrasts 今 with 昔. も = \"also\" (fathers too)." },
+        { text: "それでも、職場［の］同僚［に］迷惑［を］かけたくないという圧力［を］感じて、休み［を］取りにくい人［も］少なくないようです。", translation: "It seems quite a few find it hard to take time off because they feel pressure not to cause trouble for coworkers.", explanation: "Nに迷惑をかける = \"cause N trouble.\" 圧力を感じる and 休みを取る both take を." },
+        { text: "子ども［が］小学校［に］入ると、ふつう［は］一人［で］歩いて学校［に］通うことになっています。", translation: "Once children start elementary school, they normally walk to school on their own.", explanation: "一人で = \"alone\" (で marks how). 学校に通う uses に for the destination." },
+        { text: "例えば、子どもたち［は］給食［を］運んだり、教室［を］掃除したりします。", translation: "For example, children carry the school lunches and clean their classrooms.", explanation: "Both 給食を運ぶ and 教室を掃除する take を." },
+      ],
+      rearrange: [
+        { translation: "One of the big worries is daycare.", chunks: ["大きな", "悩みの", "一つは", "保育園です"], grammarKey: "tobira-2-3", hint: "「〜は〜の一つだ」を使って" },
+        { translation: "Mothers sometimes go back to their parents' home.", chunks: ["母親が", "実家に", "帰る", "ことがあります"], grammarKey: "tobira-1-6", hint: "「〜ことがある」を使って" },
+        { translation: "Children are expected to walk to school alone.", chunks: ["子どもは", "一人で", "学校に通う", "ことになっています"], grammarKey: "tobira-3-7", hint: "「〜ことになっている」を使って" },
+        { translation: "Not only studying but also social growth is valued.", chunks: ["勉強だけでなく、", "社会的な", "成長も", "大切にされています"], grammarKey: "tobira-1-14", hint: "「〜だけでなく〜も」を使って" },
+      ],
+      reading: [
+        { question: "日本で子育てをする親にとって、大きな悩みの一つは何ですか。", answer: "保育園です。特に大きな町では、保育園に入れない「待機児童」が多いと言われてきました。", hints: ["保育園", "大きな町", "待機児童"] },
+        { question: "「里帰り出産」とは何ですか。", answer: "母親が出産のために実家に帰ることです。生まれたあとも、母親に子守などを手伝ってもらえます。", hints: ["出産", "実家", "帰る", "子守", "手伝う"] },
+        { question: "どうして育児休業を取りにくい父親がいるのですか。", answer: "職場の同僚に迷惑をかけたくないという圧力を感じるからです。", hints: ["職場", "同僚", "迷惑", "圧力"] },
+        { question: "日本の小学生は、どうやって学校に通いますか。", answer: "ふつうは一人で歩いて通います。私立の小学校なら、一人で電車に乗ることもあります。", hints: ["一人で", "歩いて", "私立", "電車"] },
+        { question: "学校で給食を運んだり掃除をしたりするのは、なぜですか。", answer: "こうした雑用も、責任を学ぶための大切な機会だと考えられているからです。", hints: ["雑用", "責任", "学ぶ", "機会"] },
+      ],
+    },
+  },
 ];
