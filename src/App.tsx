@@ -63,6 +63,7 @@ import { ParticleQuiz } from "./ParticleQuiz";
 import { Flashcards } from "./Flashcards";
 import { GrammarReference } from "./GrammarReference";
 import { UPDATES, LATEST_UPDATE, formatUpdateDate } from "./updates";
+import { LearningModal, learningItems } from "./shared/LearningModal";
 import { parseHash, formatArticleHash, formatLessonHash } from "./route";
 
 interface Sentence {
@@ -472,6 +473,8 @@ export default function App() {
   const [wordQuery, setWordQuery] = useState("");
   const [showBasic, setShowBasic] = useState(false);
   const [showArticleRef, setShowArticleRef] = useState(false);
+  const [learnOpen, setLearnOpen] = useState(false);
+  const learnItems = useMemo(() => learningItems(article?.targetGrammar), [article]);
   const [helpOpen, setHelpOpen] = useState(false);
   const [updatesOpen, setUpdatesOpen] = useState(false);
   // Dot on the updates button until the newest entry has been opened once.
@@ -1266,10 +1269,19 @@ export default function App() {
               const showReview =
                 !!missKind && (missed[missKind].size > 0 || review[missKind]);
               const manualDone = MANUAL_DONE_TABS.has(activeTab);
-              if (!hasQuestions && !showReview && !manualDone) return null;
+              const showLearn = activeTab === "article" && learnItems.length > 0;
+              if (!hasQuestions && !showReview && !manualDone && !showLearn) return null;
               const done = isTabDone(activeTab);
               return (
                 <ActionBar>
+                  {showLearn && (
+                    <ActionButton
+                      icon={<IconGrammarBook />}
+                      label="What you're learning"
+                      title="The とびら grammar in this article"
+                      onClick={() => setLearnOpen(true)}
+                    />
+                  )}
                   {hasQuestions && (
                     <ActionButton
                       icon={<IconBookOpen />}
@@ -1838,6 +1850,10 @@ export default function App() {
         <IconSparkle />
         {updatesSeen < LATEST_UPDATE && <span className="fab-dot" aria-hidden />}
       </button>
+
+      {learnOpen && learnItems.length > 0 && (
+        <LearningModal items={learnItems} onClose={() => setLearnOpen(false)} />
+      )}
 
       {updatesOpen && (
         <>

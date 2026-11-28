@@ -64,7 +64,7 @@ test("並べ替え: hovering or focusing 💡 shows the Tobira explanation", asy
   await expect(pop).toBeVisible();
 });
 
-for (const id of ["dominik", "chris", "aaron"]) {
+for (const id of ["dominik", "chris"]) {
   test(`${id}: loads without errors and no quiz action bar`, async ({ page }) => {
     await signIn(page, id);
     await page.goto("/");
@@ -74,3 +74,14 @@ for (const id of ["dominik", "chris", "aaron"]) {
   });
 }
 
+test("What you're learning lists the article's とびら grammar", async ({ page }) => {
+  const aaron = findUser("aaron")!;
+  const article = articlesForUser(aaron).find((a) => a.targetGrammar?.length)!;
+  await signIn(page, aaron.id);
+  await page.goto(`/#/a/${article.id}`);
+  await page.locator(".ah-actions").getByRole("button", { name: "What you're learning" }).click();
+  const modal = page.getByRole("dialog", { name: "What you're learning" });
+  await expect(modal.locator(".learn-list li")).toHaveCount(article.targetGrammar!.length);
+  await page.keyboard.press("Escape");
+  await expect(modal).toHaveCount(0);
+});
