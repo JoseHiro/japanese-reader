@@ -1072,7 +1072,7 @@ export default function App() {
           <div className="brand">
             <span className="logo"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /></span>
             <div>
-              <h1>Nihongo Reader</h1>
+              <h1 className="wordmark"><span className="wm-strong">Nihongo</span><span className="wm-light">Reader</span></h1>
             </div>
           </div>
           <div className="header-tools">
@@ -1204,12 +1204,6 @@ export default function App() {
             <div className="ah-titles">
               <h2>{article.title}</h2>
               {article.subtitle && <p>{article.subtitle}</p>}
-              {activeTab === "article" && counts.words > 0 && (
-                <span className="meta">
-                  {counts.words} 語
-                  {counts.annotated > 0 && ` ・ 注釈 ${counts.annotated}`}
-                </span>
-              )}
             </div>
             {(() => {
               const reportKind = REPORT_KIND_BY_TAB[activeTab];
@@ -1288,6 +1282,7 @@ export default function App() {
         />
       )}
       {activeTab === "article" && (
+      <>
       <div
         className={"reader" + (article?.focusGrammar?.length ? " reader-sectioned" : "")}
         ref={readerRef}
@@ -1434,6 +1429,14 @@ export default function App() {
           </div>
         )}
       </div>
+      {/* Kept below the text so the title area stays clean. */}
+      {!loading && counts.words > 0 && (
+        <p className="article-stats">
+          {counts.words} words
+          {counts.annotated > 0 && ` · ${counts.annotated} annotations`}
+        </p>
+      )}
+      </>
       )}
 
       {activeTab === "wordlist" && (

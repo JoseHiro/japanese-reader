@@ -20,7 +20,7 @@ export function SignIn({ onSignIn }: { onSignIn: (user: User) => void }) {
         <div className="signin-brand">
           <span className="logo"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /></span>
           <div>
-            <h1>Nihongo Reader</h1>
+            <h1 className="wordmark"><span className="wm-strong">Nihongo</span><span className="wm-light">Reader</span></h1>
           </div>
         </div>
 

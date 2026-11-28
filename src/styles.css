@@ -101,6 +101,16 @@ body {
 }
 .site-header .logo { background: #fff; }
 .site-header h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .01em; color: #fff; }
+/* "Nihongo Reader" wordmark: one word bold, one light, no space between. */
+.wordmark {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.wordmark .wm-strong { font-weight: 700; }
+.wordmark .wm-light { font-weight: 300; margin-left: 0.08em; opacity: .9; }
+.site-header .wordmark { font-size: 22px; }
 .site-header .brand p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.82); }
 .site-header .toggle { color: rgba(255, 255, 255, 0.95); }
 .site-header .switch { background: rgba(255, 255, 255, 0.35); }
@@ -742,7 +752,13 @@ body {
 .article-head .ah-titles { flex: 1 1 auto; min-width: 0; }
 .article-head h2 { margin: 0; font-size: 22px; font-weight: 500; }
 .article-head p { margin: 2px 0 0; font-size: 14px; color: var(--text-muted); }
-.article-head .meta { display: block; margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+.article-stats {
+  margin: 10px 4px 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: .02em;
+}
 /* Action bar next to the article title: Article / Copy results /
    Review mistakes / Mark done. Same size and shape for every button;
    colour only where it carries meaning (green = done, amber = mistakes). */
@@ -1212,6 +1228,7 @@ ruby rt {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  justify-content: flex-end;
 }
 .hint-btn {
   font-size: 13px;
@@ -1297,7 +1314,7 @@ ruby rt {
   color: var(--text);
 }
 .tr-controls {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
 }
 .tr-speak {
   width: 28px; height: 28px;
@@ -1858,6 +1875,7 @@ button.pr-drill-main-clickable:hover { filter: brightness(1.03); }
   gap: 8px;
   margin-top: 12px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .rq-btn {
   font-size: 13px;
