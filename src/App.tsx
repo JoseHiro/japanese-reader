@@ -29,6 +29,7 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconSearch,
+  IconSparkle,
   IconX,
   IconHelp,
   IconGrammarQuiz,
@@ -61,6 +62,7 @@ import { GrammarChoiceQuiz } from "./GrammarChoiceQuiz";
 import { ParticleQuiz } from "./ParticleQuiz";
 import { Flashcards } from "./Flashcards";
 import { GrammarReference } from "./GrammarReference";
+import { UPDATES, LATEST_UPDATE, formatUpdateDate } from "./updates";
 import { parseHash, formatArticleHash, formatLessonHash } from "./route";
 
 interface Sentence {
@@ -471,6 +473,22 @@ export default function App() {
   const [showBasic, setShowBasic] = useState(false);
   const [showArticleRef, setShowArticleRef] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [updatesOpen, setUpdatesOpen] = useState(false);
+  // Dot on the updates button until the newest entry has been opened once.
+  const [updatesSeen, setUpdatesSeen] = useState(() => {
+    try {
+      return localStorage.getItem("yomu-updates-seen") ?? "";
+    } catch {
+      return "";
+    }
+  });
+  function openUpdates() {
+    setUpdatesOpen(true);
+    setUpdatesSeen(LATEST_UPDATE);
+    try {
+      localStorage.setItem("yomu-updates-seen", LATEST_UPDATE);
+    } catch {}
+  }
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     return localStorage.getItem("yomu-sidebar-collapsed") === "1";
@@ -669,15 +687,18 @@ export default function App() {
     return () => window.removeEventListener("keydown", handle);
   }, [showArticleRef]);
 
-  // Same Escape shortcut for the help popover.
+  // Same Escape shortcut for the help and updates popovers.
   useEffect(() => {
-    if (!helpOpen) return;
+    if (!helpOpen && !updatesOpen) return;
     const handle = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setHelpOpen(false);
+      if (e.key === "Escape") {
+        setHelpOpen(false);
+        setUpdatesOpen(false);
+      }
     };
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [helpOpen]);
+  }, [helpOpen, updatesOpen]);
 
   // Auto-collapse the sidebar when the viewport gets narrow enough that
   // the article column would be squeezed. Manual expand still works;
@@ -1808,6 +1829,45 @@ export default function App() {
       >
         <IconHelp />
       </button>
+      <button
+        className="help-fab updates-fab"
+        onClick={openUpdates}
+        aria-label={updatesSeen < LATEST_UPDATE ? "What's new (new updates)" : "What's new"}
+        title="What's new"
+      >
+        <IconSparkle />
+        {updatesSeen < LATEST_UPDATE && <span className="fab-dot" aria-hidden />}
+      </button>
+
+      {updatesOpen && (
+        <>
+          <div className="help-backdrop" onClick={() => setUpdatesOpen(false)} aria-hidden />
+          <aside className="help-panel updates-panel" role="dialog" aria-label="What's new">
+            <div className="help-head">
+              <strong>What's new</strong>
+              <button
+                className="ref-close"
+                onClick={() => setUpdatesOpen(false)}
+                aria-label="Close updates"
+              >
+                ×
+              </button>
+            </div>
+            <div className="help-body">
+              {UPDATES.map((u) => (
+                <section key={u.date}>
+                  <h4>{formatUpdateDate(u.date)}</h4>
+                  <ul className="updates-list">
+                    {u.items.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </aside>
+        </>
+      )}
 
       {helpOpen && (
         <>

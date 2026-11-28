@@ -439,6 +439,18 @@ body {
 .help-fab:hover { color: var(--accent); border-color: var(--accent); }
 .help-fab:active { transform: scale(0.95); }
 .help-fab svg { width: 20px; height: 20px; }
+/* "What's new" sits just right of the help button. */
+.updates-fab { left: 72px; }
+.fab-dot {
+  position: absolute;
+  top: 7px; right: 7px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px var(--surface-2);
+}
+.updates-list { margin: 0; padding-left: 18px; display: grid; row-gap: 5px; }
+.updates-list li::marker { color: var(--accent); }
 
 .help-backdrop {
   position: fixed;
