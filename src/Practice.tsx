@@ -591,13 +591,45 @@ function LessonPage({
       <div className="pr-intro-cards">
         {lesson.register && (
           <div className="pr-intro-card pr-intro-card-register">
-            <span className="pr-intro-label">{label("🗣 場面とことば", "Register")}</span>
+            <span className="pr-intro-label">
+              {label(lesson.warmup ? "🗣 場面とことば・準備" : "🗣 場面とことば", "Register")}
+            </span>
             <p><J text={lesson.register} /></p>
             {lesson.registerEn && <p className="pr-en">{lesson.registerEn}</p>}
-            {lesson.target && (
-              <p className="pr-target">
-                🎯 目標の文法：<span className="pr-chip pr-chip-accent"><J text={lesson.target} /></span>
-              </p>
+            {lesson.warmup ? (
+              // Warmup folded into the register card to keep the page short.
+              // Its grammar list stands in for the target line (same forms).
+              <div className="pr-prep">
+                {(lesson.warmup.grammar?.length || lesson.target) && (
+                  <div className="pr-warmup-row">
+                    <span className="pr-warmup-label">🎯 文法</span>
+                    <span className="pr-rule-items">
+                      {(lesson.warmup.grammar ?? [lesson.target!]).map((g, i) => (
+                        <span className="pr-chip pr-chip-accent" key={i}><J text={g} /></span>
+                      ))}
+                    </span>
+                  </div>
+                )}
+                {lesson.warmup.vocab && (
+                  <div className="pr-warmup-row">
+                    <span className="pr-warmup-label">🔤 語</span>
+                    <span className="pr-rule-items">
+                      {lesson.warmup.vocab.map((v, i) => (
+                        <span className="pr-chip" key={i}><J text={v} /></span>
+                      ))}
+                    </span>
+                  </div>
+                )}
+                {lesson.warmup.tip && (
+                  <p className="pr-warmup-tip">💡 <J text={lesson.warmup.tip} /></p>
+                )}
+              </div>
+            ) : (
+              lesson.target && (
+                <p className="pr-target">
+                  🎯 目標の文法：<span className="pr-chip pr-chip-accent"><J text={lesson.target} /></span>
+                </p>
+              )
             )}
           </div>
         )}
@@ -620,7 +652,7 @@ function LessonPage({
         )}
       </div>
 
-      {lesson.warmup && (
+      {lesson.warmup && !lesson.register && (
         <details className="pr-warmup" open>
           <summary className="pr-warmup-title">🔥 準備（今日使う語・文法）</summary>
           {lesson.warmup.vocab && (

@@ -1485,6 +1485,12 @@ ruby rt {
   flex: none; min-width: 60px;
   font-size: 12px; color: var(--text-muted);
 }
+.pr-prep {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.pr-prep .pr-warmup-row:first-child { margin-top: 0; }
 .pr-warmup-tip {
   margin: 10px 0 0;
   font-size: 13px; line-height: 1.6; color: var(--text-muted);

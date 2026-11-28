@@ -36,7 +36,7 @@ test("dominik: 箱根 article with its quizzes, then the ryokan lesson", async (
   await expect(page.locator(".pr-title")).toContainText("フロント");
   // Japanese only: no English subtitle, labels without " · English".
   await expect(page.locator(".pr-title-en")).toHaveCount(0);
-  await expect(page.locator(".pr-intro-label").first()).toHaveText("🗣 場面とことば");
+  await expect(page.locator(".pr-intro-label").first()).toHaveText("🗣 場面とことば・準備");
   // Blank tasks are in English; the only rule chips are grammar (Japanese).
   await expect(page.locator(".pr-drill-intent-en").first()).toHaveText(
     "Give your name and say you booked one night, tonight, online two weeks ago.",
@@ -49,7 +49,7 @@ test("dominik: 箱根 article with its quizzes, then the ryokan lesson", async (
 
   await rail2.getByRole("button", { name: "2. 電話" }).click();
   await expect(page).toHaveURL(/#\/l\/hakone-practice\/travel-agency-cancel$/);
-  await expect(page.locator(".pr-intro-card-register .pr-target")).toContainText("〜ざるを");
+  await expect(page.locator(".pr-intro-card-register .pr-prep")).toContainText("〜ざるを");
   await expect(page.locator(".pr-script-who-them").first()).toContainText("旅行会社の担当者");
 
   await rail2.getByRole("button", { name: "3. 口コミ" }).click();
