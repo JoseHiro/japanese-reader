@@ -11,6 +11,7 @@ export const UPDATES: Update[] = [
   {
     date: "2026-11-28",
     items: [
+      "What you're learning: on articles that practise とびら grammar, a button next to the title lists the patterns.",
       "Search your articles from the box at the top of the left column (title or text).",
       "Roomier layout on wide screens and a lighter article list.",
       "Answer buttons (日本語を表示, 模範解答, 答え合わせ) now sit at the bottom-right of each card.",
