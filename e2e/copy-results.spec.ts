@@ -1,5 +1,6 @@
 import { USERS, articlesForUser, hasGrammarChoice } from "../src/users";
 import { REPORT_LABELS, type ReportKind } from "../src/quizReport";
+import { WRITTEN_LABELS } from "../src/written";
 import { test, expect, signIn, copiedText } from "./fixtures";
 
 // For every user with articles, every article they own and every quiz tab in
@@ -22,9 +23,18 @@ for (const user of USERS) {
   if (!articles.length) continue;
   // Matches tabGroupsForUser in App.tsx: the grammar quizzes need a Tobira
   // chapter, except 文法選択, which also shows when the user's articles have it.
-  const tabs = QUIZ_TABS.filter(
-    (t) =>
-      user.tobiraCurrent !== undefined ||
+  // Users who write their answers get 作文 for 並べ替え, and no 単語 / 文法 choice tabs.
+  const reportLabel = (kind: ReportKind) =>
+    user.writtenQuiz && (kind === "particle" || kind === "rearrange")
+      ? WRITTEN_LABELS[kind]
+      : REPORT_LABELS[kind];
+  const allTabs = QUIZ_TABS.map((t) =>
+    user.writtenQuiz ? { ...t, label: reportLabel(t.kind) } : t,
+  );
+  const tabs = allTabs.filter((t) =>
+    user.writtenQuiz
+      ? t.kind !== "cloze" && t.kind !== "grammarChoice"
+      : user.tobiraCurrent !== undefined ||
       t.kind === "cloze" ||
       t.kind === "reading" ||
       (t.kind === "grammarChoice" && hasGrammarChoice(user)),
@@ -37,7 +47,7 @@ for (const user of USERS) {
       await expect(page.locator(".article-head h2")).toHaveText(article.title);
 
       const rail = page.locator(".tab-rail");
-      for (const t of QUIZ_TABS) {
+      for (const t of allTabs) {
         await expect(rail.getByRole("button", { name: t.label })).toHaveCount(
           tabs.includes(t) ? 1 : 0,
         );
@@ -73,7 +83,7 @@ for (const user of USERS) {
         await expect(copiedBtn).toBeVisible();
 
         const text = (await copiedText(page)) ?? "";
-        expect(text.startsWith(`${article.title}｜${REPORT_LABELS[t.kind]}\n`)).toBe(true);
+        expect(text.startsWith(`${article.title}｜${reportLabel(t.kind)}\n`)).toBe(true);
         expect(text).toContain(user.displayName);
         expect(text.match(/^\d+\. /gm)?.length).toBe(count);
         if (ANSWER_FIRST.has(t.kind)) {

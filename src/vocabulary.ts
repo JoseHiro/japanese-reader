@@ -389,6 +389,11 @@ export const AARON_VOCAB: VocabItem[] = [
   { word: "決まり文句", reading: "きまりもんく", meaningEn: "cliché; set phrase", pos: "名詞", month: "2026-11" },
   { word: "分野", reading: "ぶんや", meaningEn: "field; area", pos: "名詞", month: "2026-11" },
   { word: "法解釈", reading: "ほうかいしゃく", meaningEn: "legal interpretation", pos: "名詞", month: "2026-11" },
+  { word: "ビーガン", reading: "ビーガン", meaningEn: "vegan", pos: "名詞", month: "2026-12" },
+  { word: "カリカリ", reading: "カリカリ", meaningEn: "crunchy", pos: "副詞・する動詞", month: "2026-12" },
+  { word: "一皿", reading: "ひとさら", meaningEn: "one plate (of food)", pos: "名詞", month: "2026-12" },
+  { word: "司会", reading: "しかい", meaningEn: "host; MC", pos: "名詞・する動詞", month: "2026-12" },
+  { word: "登録", reading: "とうろく", meaningEn: "registration", pos: "名詞・する動詞", month: "2026-12" },
 ];
 
 const POOLS: Record<string, VocabItem[]> = {

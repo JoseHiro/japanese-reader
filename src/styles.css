@@ -1954,6 +1954,37 @@ button.pr-drill-main-clickable:hover { filter: brightness(1.03); }
   color: var(--quiz-wrong-text);
 }
 .pq-chip { min-width: 3em; }
+
+/* Written quizzes: a text box in place of each blank. */
+.wq-input {
+  width: 3.4em;
+  margin: 0 4px;
+  padding: 2px 8px;
+  font: inherit;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 6px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.wq-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.wq-input.correct {
+  color: var(--quiz-correct-text);
+  background: var(--quiz-correct-bg);
+  border-color: var(--quiz-correct-border);
+}
+.wq-input.wrong {
+  color: var(--quiz-wrong-text);
+  background: var(--quiz-wrong-bg);
+  border-color: var(--quiz-wrong-border);
+}
 .pq-answer {
   color: var(--quiz-correct-text);
   font-weight: 600;

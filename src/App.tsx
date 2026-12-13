@@ -57,6 +57,17 @@ import {
   type QuizAttempts,
   type ReportKind,
 } from "./quizReport";
+import { WrittenQuiz } from "./WrittenQuiz";
+import {
+  emptyWrittenAttempts,
+  emptyWrittenCards,
+  formatWrittenReport,
+  writtenItems,
+  WRITTEN_LABELS,
+  type WrittenAttempts,
+  type WrittenCards,
+  type WrittenKind,
+} from "./written";
 import { Choice, Choices } from "./shared/Choice";
 import { GrammarChoiceQuiz } from "./GrammarChoiceQuiz";
 import { ParticleQuiz } from "./ParticleQuiz";
@@ -257,10 +268,11 @@ function tabGroupsForUser(u: User): TabGroup[] {
   // Practice tabs — grouped and collapsible so the rail can shrink when
   // the learner is just reading. 翻訳練習 sits after 読解クイズ so
   // comprehension precedes production.
-  const practice: TabDef[] = [
-    BASE_TABS[3], // 単語クイズ
-  ];
-  if (u.tobiraCurrent !== undefined) {
+  const practice: TabDef[] = [];
+  if (!u.writtenQuiz) practice.push(BASE_TABS[3]); // 単語クイズ
+  if (u.writtenQuiz) {
+    practice.push(PARTICLE_QUIZ_TAB, { ...GRAMMAR_QUIZ_TAB, label: WRITTEN_LABELS.rearrange });
+  } else if (u.tobiraCurrent !== undefined) {
     practice.push(GRAMMAR_CHOICE_TAB, PARTICLE_QUIZ_TAB, GRAMMAR_QUIZ_TAB);
   } else if (hasGrammarChoice(u)) {
     // JLPT-track users (Dominik) get 文法選択 for their 使い分け questions.
@@ -411,9 +423,13 @@ export default function App() {
   }, [libraryList, libraryQuery]);
   const isPodArticle = (a: Article) => sortedPods.some((p) => p.id === a.id);
   const isPod = !!article && isPodArticle(article);
-  // Pod101 transcripts only have the reading tabs.
+  // Pod101 transcripts only have the reading tabs, and written-quiz users
+  // have no 単語 / 文法 choice quizzes; old links to those open the article.
   const tabFor = (a: Article, tab: string) =>
-    isPodArticle(a) && !POD_TABS.some((t) => t.id === tab) ? "article" : tab;
+    (isPodArticle(a) && !POD_TABS.some((t) => t.id === tab)) ||
+    (user?.writtenQuiz && (tab === "vocabQuiz" || tab === "grammarChoice"))
+      ? "article"
+      : tab;
 
   const userLessons = useMemo(() => (user ? lessonsForUser(user) : []), [user]);
   // A user with both articles and lessons (Dominik) switches between them
@@ -510,6 +526,10 @@ export default function App() {
   // What the learner actually answered this session (every attempt), for
   // 📋 結果をコピー. Not persisted: cleared on reload or article change.
   const [attempts, setAttempts] = useState<QuizAttempts>(emptyAttempts);
+  // Same, for users who type their answers; `writtenCards` is what each
+  // card shows now, so a half-written answer survives a tab switch.
+  const [writtenAttempts, setWrittenAttempts] = useState<WrittenAttempts>(emptyWrittenAttempts);
+  const [writtenCards, setWrittenCards] = useState<WrittenCards>(emptyWrittenCards);
   const clozeMissed = missed.cloze;
   const clozeReview = review.cloze;
   const setReviewFor = (kind: QuizKind, on: boolean) =>
@@ -562,6 +582,8 @@ export default function App() {
       setMissed(emptyMissed());
       setReview(NO_REVIEW);
       setAttempts(emptyAttempts());
+      setWrittenAttempts(emptyWrittenAttempts());
+      setWrittenCards(emptyWrittenCards());
       return;
     }
     const load = (kind: QuizKind): Set<number> => {
@@ -577,6 +599,8 @@ export default function App() {
     setMissed(loaded);
     setReview(NO_REVIEW);
     setAttempts(emptyAttempts());
+    setWrittenAttempts(emptyWrittenAttempts());
+    setWrittenCards(emptyWrittenCards());
   }, [user?.id, article?.id]);
 
   function recordAttempt<K extends Exclude<ReportKind, "reading">>(
@@ -596,6 +620,15 @@ export default function App() {
 
   function quizReport(kind: ReportKind): string {
     if (!article || !user) return "";
+    if (user.writtenQuiz && (kind === "particle" || kind === "rearrange")) {
+      return formatWrittenReport({
+        article,
+        kind,
+        attempts: writtenAttempts,
+        userName: user.displayName,
+        date: new Date(),
+      });
+    }
     return formatQuizReport({
       article,
       kind,
@@ -1314,9 +1347,21 @@ export default function App() {
                         tone="warning"
                         badge={missed[missKind].size}
                         title="Show only the questions you got wrong"
-                        onClick={() =>
-                          missKind === "cloze" ? enterClozeReview() : setReviewFor(missKind, true)
-                        }
+                        onClick={() => {
+                          // Typed cards live in App, so clear the missed ones here.
+                          if (missKind === "particle" || missKind === "rearrange") {
+                            setWrittenCards((all) => ({
+                              ...all,
+                              [missKind]: Object.fromEntries(
+                                Object.entries(all[missKind]).filter(
+                                  ([i]) => !missed[missKind].has(Number(i)),
+                                ),
+                              ),
+                            }));
+                          }
+                          if (missKind === "cloze") enterClozeReview();
+                          else setReviewFor(missKind, true);
+                        }}
                       />
                     ))}
                   {manualDone && (
@@ -1557,6 +1602,47 @@ export default function App() {
         </div>
       )}
 
+      {user.writtenQuiz &&
+        article &&
+        (activeTab === "particleQuiz" || activeTab === "grammarQuiz") &&
+        (() => {
+          const tab = activeTab;
+          const kind: WrittenKind = tab === "particleQuiz" ? "particle" : "rearrange";
+          const items = writtenItems(article, kind);
+          const inReview = review[kind];
+          const indices = items.map((_, i) => i).filter((i) => !inReview || missed[kind].has(i));
+          return (
+            <section className="quiz">
+              {inReview && indices.length === 0 ? (
+                <p className="hint review-empty">
+                  🎉 復習すべき間違いはありません。「Show all」で通常表示に切り替えられます。
+                </p>
+              ) : (
+                <WrittenQuiz
+                  key={`${article.id}-${kind}-${inReview}`}
+                  items={items}
+                  indices={indices}
+                  cards={writtenCards[kind]}
+                  showFurigana={showFurigana}
+                  badgeLabel={inReview ? "復習 (間違い直し)" : WRITTEN_LABELS[kind]}
+                  onChange={(i, card) =>
+                    setWrittenCards((all) => ({ ...all, [kind]: { ...all[kind], [i]: card } }))
+                  }
+                  onChecked={(i, attempt) => {
+                    updateMissed(kind, i, attempt.correct !== false);
+                    const next = {
+                      ...writtenAttempts[kind],
+                      [i]: [...(writtenAttempts[kind][i] ?? []), attempt],
+                    };
+                    setWrittenAttempts((all) => ({ ...all, [kind]: next }));
+                    if (items.every((_, k) => next[k]?.length)) markTabDone(tab, true);
+                  }}
+                />
+              )}
+            </section>
+          );
+        })()}
+
       {activeTab === "vocabQuiz" && (
         <section className="quiz">
           {article?.quiz?.cloze && article.quiz.cloze.length > 0 ? (
@@ -1732,7 +1818,7 @@ export default function App() {
         />
       )}
 
-      {COMPONENT_QUIZ_TABS[activeTab] && (() => {
+      {COMPONENT_QUIZ_TABS[activeTab] && !user.writtenQuiz && (() => {
         const kind = COMPONENT_QUIZ_TABS[activeTab];
         const all =
           kind === "rearrange"

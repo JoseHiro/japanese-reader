@@ -43,6 +43,11 @@ export interface User {
    */
   vocabPoolId?: string;
   /**
+   * The user writes instead of choosing: 助詞クイズ is typed, 並べ替え
+   * becomes 作文 (see src/written.ts), and there is no 単語クイズ / 文法選択.
+   */
+  writtenQuiz?: boolean;
+  /**
    * JLPT level whose grammar list (src/data/grammar.json) this user can
    * open from a small item at the bottom of the rail. Unset = no item.
    */
@@ -101,11 +106,12 @@ export const USERS: User[] = [
     // Studying 上級へのとびら; reached 第3課 #8 (～をしている；～をしたNoun).
     id: "aaron",
     displayName: "Aaron",
-    articleIds: ["aaron-godzilla", "aaron-kosodate"],
+    articleIds: ["aaron-sumo", "aaron-byouin", "aaron-godzilla", "aaron-kosodate"],
     tobiraCurrent: 3,
     tobiraCurrentItem: 8,
     tobiraReviewUpTo: 2,
     vocabPoolId: "aaron",
+    writtenQuiz: true,
   },
 ];
 
