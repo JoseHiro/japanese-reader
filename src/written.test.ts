@@ -38,6 +38,17 @@ describe("articles read by written-quiz users", () => {
       }
     }
   });
+
+  // One exercise must not give away another.
+  it.each(written.map((a) => [a.id, a] as const))("%s: quizzes don't repeat each other", (_, a) => {
+    const typed = writtenItems(a, "particle").map((it) =>
+      it.segments.map((s, i) => s + (it.answers[i] ?? "")).join(""),
+    );
+    const shared = (a.translationPractice ?? []).filter((s) => typed.includes(s));
+    expect(shared, "also in 助詞クイズ").toEqual([]);
+    const copied = writtenItems(a, "rearrange").filter((it) => a.text.includes(it.answers[0]));
+    expect(copied.map((it) => it.answers[0]), "作文 copied from the text").toEqual([]);
+  });
 });
 
 it("report shows what was typed, retries, and the right answer", () => {
