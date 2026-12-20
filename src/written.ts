@@ -1,11 +1,12 @@
 // Written-answer quizzes for users with `writtenQuiz` (Aaron). They reuse the
 // same question data as the tap quizzes: in 助詞クイズ the learner types each
-// particle, and 並べ替え becomes 作文 (write the sentence from the English).
+// particle, 並べ替え becomes 作文 (write the sentence from the English), and
+// 翻訳練習 asks for the article's sentence itself.
 
 import type { Article } from "./content";
 import { parseParticleText } from "./particles";
 
-export type WrittenKind = "particle" | "rearrange";
+export type WrittenKind = "particle" | "rearrange" | "translate";
 
 export interface WrittenItem {
   /** English shown above the sentence (or the sentence to write, for 作文). */
@@ -39,15 +40,18 @@ export type WrittenCards = Record<WrittenKind, Record<number, WrittenCard>>;
 export const emptyWrittenAttempts = (): WrittenAttempts => ({
   particle: {},
   rearrange: {},
+  translate: {},
 });
 export const emptyWrittenCards = (): WrittenCards => ({
   particle: {},
   rearrange: {},
+  translate: {},
 });
 
 export const WRITTEN_LABELS: Record<WrittenKind, string> = {
   particle: "助詞クイズ",
   rearrange: "作文",
+  translate: "翻訳練習",
 };
 
 export function writtenItems(article: Article, kind: WrittenKind): WrittenItem[] {
@@ -68,6 +72,16 @@ export function writtenItems(article: Article, kind: WrittenKind): WrittenItem[]
         grammarKey: r.grammarKey,
         free: true,
       }));
+    case "translate": {
+      // The curated 翻訳練習 sentences (or every translated one), in order.
+      const english = { ...article.translations, ...article.practiceTranslations };
+      const picks = article.translationPractice?.length
+        ? article.translationPractice
+        : Object.keys(article.translations ?? {});
+      return picks
+        .filter((ja) => english[ja])
+        .map((ja) => ({ prompt: english[ja], segments: ["", ""], answers: [ja], free: true }));
+    }
   }
 }
 
@@ -133,7 +147,7 @@ export function formatWrittenReport({
   const answered = items.filter((_, i) => tries[i]?.length).length;
   const first = items.filter((_, i) => tries[i]?.[0]?.correct).length;
   const score =
-    kind === "rearrange"
+    kind !== "particle"
       ? `回答 ${answered}/${items.length}`
       : `1回目の正解 ${first}/${items.length}` +
         (answered < items.length ? `（未回答 ${items.length - answered}）` : "");

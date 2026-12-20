@@ -621,18 +621,23 @@ export default function App() {
   function quizReport(kind: ReportKind): string {
     if (!article || !user) return "";
     if (user.writtenQuiz && (kind === "particle" || kind === "rearrange")) {
-      return formatWrittenReport({
-        article,
-        kind,
-        attempts: writtenAttempts,
-        userName: user.displayName,
-        date: new Date(),
-      });
+      return writtenReport(kind);
     }
     return formatQuizReport({
       article,
       kind,
       attempts,
+      userName: user.displayName,
+      date: new Date(),
+    });
+  }
+
+  function writtenReport(kind: WrittenKind): string {
+    if (!article || !user) return "";
+    return formatWrittenReport({
+      article,
+      kind,
+      attempts: writtenAttempts,
       userName: user.displayName,
       date: new Date(),
     });
@@ -1296,7 +1301,14 @@ export default function App() {
             </div>
             {(() => {
               const reportKind = REPORT_KIND_BY_TAB[activeTab];
-              const hasQuestions = !!reportKind && (article.quiz?.[reportKind]?.length ?? 0) > 0;
+              // Written users type their 翻訳練習 answers, so it reports like a quiz.
+              const writtenTranslate =
+                !!user.writtenQuiz &&
+                activeTab === "translate" &&
+                writtenItems(article, "translate").length > 0;
+              const hasQuestions =
+                writtenTranslate ||
+                (!!reportKind && (article.quiz?.[reportKind]?.length ?? 0) > 0);
               const missKind: QuizKind | undefined =
                 activeTab === "vocabQuiz" ? "cloze" : COMPONENT_QUIZ_TABS[activeTab];
               const showReview =
@@ -1327,7 +1339,9 @@ export default function App() {
                     <CopyResultsButton
                       // fresh per tab/article so "Copied" never carries over
                       key={`${article.id}:${activeTab}`}
-                      getText={() => quizReport(reportKind)}
+                      getText={() =>
+                        writtenTranslate ? writtenReport("translate") : quizReport(reportKind)
+                      }
                     />
                   )}
                   {showReview &&
@@ -1809,7 +1823,32 @@ export default function App() {
         </section>
       )}
 
-      {activeTab === "translate" && (
+      {activeTab === "translate" && user.writtenQuiz && article && (() => {
+        const items = writtenItems(article, "translate");
+        return (
+          <section className="quiz">
+            <WrittenQuiz
+              key={`${article.id}-translate`}
+              items={items}
+              indices={items.map((_, i) => i)}
+              cards={writtenCards.translate}
+              showFurigana={showFurigana}
+              badgeLabel={WRITTEN_LABELS.translate}
+              onChange={(i, card) =>
+                setWrittenCards((all) => ({ ...all, translate: { ...all.translate, [i]: card } }))
+              }
+              onChecked={(i, attempt) =>
+                setWrittenAttempts((all) => ({
+                  ...all,
+                  translate: { ...all.translate, [i]: [...(all.translate[i] ?? []), attempt] },
+                }))
+              }
+            />
+          </section>
+        );
+      })()}
+
+      {activeTab === "translate" && !user.writtenQuiz && (
         <ArticleTranslate
           paragraphs={paragraphs}
           showFurigana={showFurigana}

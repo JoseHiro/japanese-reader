@@ -9,7 +9,7 @@ import {
   type WrittenKind,
 } from "./written";
 
-const KINDS: WrittenKind[] = ["particle", "rearrange"];
+const KINDS: WrittenKind[] = ["particle", "rearrange", "translate"];
 const written = USERS.filter((u) => u.writtenQuiz).flatMap(articlesForUser);
 
 describe("gradeWritten", () => {

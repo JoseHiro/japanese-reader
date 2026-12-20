@@ -106,7 +106,7 @@ export const USERS: User[] = [
     // Studying 上級へのとびら; reached 第3課 #8 (～をしている；～をしたNoun).
     id: "aaron",
     displayName: "Aaron",
-    articleIds: ["aaron-sumo", "aaron-byouin", "aaron-godzilla", "aaron-kosodate"],
+    articleIds: ["aaron-owarai", "aaron-sumo", "aaron-byouin", "aaron-godzilla", "aaron-kosodate"],
     tobiraCurrent: 3,
     tobiraCurrentItem: 8,
     tobiraReviewUpTo: 2,
