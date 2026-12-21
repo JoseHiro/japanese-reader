@@ -6432,4 +6432,251 @@ DJマキコ：それでは、また。`,
       ],
     },
   },
+  {
+    id: "jomon-jidai",
+    title: "縄文時代 — 1万年以上続いた、土器の時代",
+    subtitle: "米をほとんど作らなかった人たちの豊かな暮らし",
+    date: "2026-12-20",
+    text: `小学校の歴史の教科書は、たいてい「縄文時代」から始まります。今から1万年以上前に始まり、1万年以上続いた、とても長い時代です。この時代の人たちは、どんな暮らしをしていたのでしょうか。
+
+ずっと昔、日本の一部は大陸とつながっていました。食べ物になる大きな動物を追いかけて、歩いて日本にやってきた人々もいました。その後、地球が暖かくなると海の水が増えて、日本は今のような島になりました。
+
+縄文時代の一番大きな変化は、「土器」が生まれたことです。土器は、土で形を作って、火で焼いた入れ物です。土器があれば、食べ物を煮ることができます。煮ると、かたい木の実や貝も食べやすくなり、食べられる物がずっと増えました。土器の表面には、縄を使ってつけた模様が多いので、「縄文土器」と呼ばれています。
+
+縄文の人たちは、季節に合わせて行動していたと考えられています。春は山の植物、夏は魚、秋は木の実をとり、冬は森で動物を狩りました。家は、地面を掘って柱を立て、屋根をかけたものでした。こうした家が集まって、ムラができました。
+
+どうして米を作らなかったの？
+
+中国では、1万年近く前にはもう米作りが始まっていました。ところが、日本で米作りが始まったのは、縄文時代の終わりごろです。どうしてそんなに時間がかかったのでしょうか。一つの考え方は、山や海に食べ物がたくさんあったので、田んぼを作る必要がなかった、というものです。
+
+今も残る縄文
+
+縄文の人たちは、「土偶」という人の形をした焼き物も作りました。何に使われたのかは、正確には分かっていません。でも、お祈りに使われたと考える人が多いです。青森県の三内丸山遺跡では、約5900年前から1700年ほど、たくさんの人が暮らしていました。2021年には、北海道と北東北のほかの縄文遺跡と一緒に、世界遺産になりました。ここでは今、土偶作りなどを体験することもできます。教科書の最初のページにある時代を、自分の目で見に行ってみるのも楽しいかもしれません。`,
+    headings: ["どうして米を作らなかったの？", "今も残る縄文"],
+    annotations: {
+      日本: { reading: "にほん", pos: "固有名詞", meaning: "Japan", readingOnly: true },
+      土: { reading: "つち", pos: "名詞", meaning: "soil; clay", readingOnly: true },
+      縄文時代: {
+        reading: "じょうもんじだい",
+        pos: "名詞",
+        meaning: "the Jōmon period",
+        note: "日本の歴史で一番古い時代の一つ。土器の「縄の模様（縄文）」から名前がついた。",
+      },
+      暮らし: { reading: "くらし", pos: "名詞", meaning: "life; way of living (暮らす = to live)", note: "動詞は「暮らす」（生活する）。「暮らしていました」の「暮らし」も同じ読み。" },
+      大陸: { reading: "たいりく", pos: "名詞", meaning: "continent; the (Asian) mainland" },
+      追いかける: { reading: "おいかける", pos: "動詞（一段）", meaning: "to chase; to follow" },
+      地球: { reading: "ちきゅう", pos: "名詞", meaning: "the Earth" },
+      変化: { reading: "へんか", pos: "名詞・する動詞", meaning: "change" },
+      土器: {
+        reading: "どき",
+        pos: "名詞",
+        meaning: "earthenware; clay pot",
+        note: "土で形を作って、火で焼いた入れ物。",
+      },
+      入れ物: { reading: "いれもの", pos: "名詞", meaning: "container" },
+      煮る: { reading: "にる", pos: "動詞（一段）", meaning: "to boil; to simmer" },
+      木の実: { reading: "きのみ", pos: "名詞", meaning: "nuts; tree fruit (acorns, chestnuts, etc.)" },
+      貝: { reading: "かい", pos: "名詞", meaning: "shellfish; shell" },
+      表面: { reading: "ひょうめん", pos: "名詞", meaning: "surface" },
+      縄: { reading: "なわ", pos: "名詞", meaning: "rope; cord" },
+      模様: { reading: "もよう", pos: "名詞", meaning: "pattern; design" },
+      季節に合わせて: {
+        reading: "きせつにあわせて",
+        pos: "文型",
+        meaning: "according to the season",
+        note: "「N に合わせて」で「N に合うように変えて」。例：天気に合わせて服を選ぶ。",
+      },
+      行動: { reading: "こうどう", pos: "名詞・する動詞", meaning: "action; to act; to behave" },
+      狩る: { reading: "かる", pos: "動詞（五段）", meaning: "to hunt", note: "名詞は「狩り（かり）」。" },
+      掘る: { reading: "ほる", pos: "動詞（五段）", meaning: "to dig" },
+      柱: { reading: "はしら", pos: "名詞", meaning: "pillar; post" },
+      屋根: { reading: "やね", pos: "名詞", meaning: "roof" },
+      ムラ: {
+        reading: "ムラ",
+        pos: "名詞",
+        meaning: "village (prehistoric settlement)",
+        note: "歴史では、今の「村」と区別してカタカナで書くことが多い。",
+      },
+      米作り: { reading: "こめづくり", pos: "名詞", meaning: "rice growing" },
+      考え方: { reading: "かんがえかた", pos: "名詞", meaning: "way of thinking; idea" },
+      田んぼ: { reading: "たんぼ", pos: "名詞", meaning: "rice paddy" },
+      土偶: {
+        reading: "どぐう",
+        pos: "名詞",
+        meaning: "dogū (Jōmon clay figurine)",
+        note: "人の形をした、土の焼き物。",
+      },
+      焼き物: { reading: "やきもの", pos: "名詞", meaning: "pottery; ceramics" },
+      正確: { reading: "せいかく", pos: "形容動詞", meaning: "exact; accurate", note: "「正確には」で「はっきりとは」。" },
+      お祈り: { reading: "おいのり", pos: "名詞", meaning: "prayer" },
+      三内丸山遺跡: {
+        reading: "さんないまるやまいせき",
+        pos: "固有名詞",
+        meaning: "Sannai-Maruyama Site (large Jōmon village site in Aomori)",
+      },
+      遺跡: { reading: "いせき", pos: "名詞", meaning: "ruins; archaeological site" },
+      北東北: { reading: "きたとうほく", pos: "固有名詞", meaning: "northern Tōhoku" },
+      世界遺産: { reading: "せかいいさん", pos: "名詞", meaning: "World Heritage Site" },
+      体験: { reading: "たいけん", pos: "名詞・する動詞", meaning: "experience; to try (something) yourself" },
+    },
+    translations: {
+      "小学校の歴史の教科書は、たいてい「縄文時代」から始まります。":
+        "Elementary school history textbooks in Japan usually begin with the Jōmon period.",
+      "今から1万年以上前に始まり、1万年以上続いた、とても長い時代です。":
+        "It began more than 10,000 years ago and lasted more than 10,000 years — a very long era.",
+      "この時代の人たちは、どんな暮らしをしていたのでしょうか。":
+        "What kind of lives did people lead in this era?",
+      "ずっと昔、日本の一部は大陸とつながっていました。":
+        "Long, long ago, parts of Japan were connected to the mainland.",
+      "食べ物になる大きな動物を追いかけて、歩いて日本にやってきた人々もいました。":
+        "Some people came to Japan on foot, following the large animals they hunted for food.",
+      "その後、地球が暖かくなると海の水が増えて、日本は今のような島になりました。":
+        "Later, when the Earth warmed up, the sea rose, and Japan became the islands it is today.",
+      "縄文時代の一番大きな変化は、「土器」が生まれたことです。":
+        "The biggest change of the Jōmon period was the birth of earthenware pottery.",
+      "土器は、土で形を作って、火で焼いた入れ物です。":
+        "Earthenware is a container shaped from clay and fired.",
+      "土器があれば、食べ物を煮ることができます。":
+        "With a clay pot, you can boil food.",
+      "煮ると、かたい木の実や貝も食べやすくなり、食べられる物がずっと増えました。":
+        "Boiling made hard nuts and shellfish easier to eat, so there was much more that people could eat.",
+      "土器の表面には、縄を使ってつけた模様が多いので、「縄文土器」と呼ばれています。":
+        "Many of the pots have patterns pressed in with rope, so they're called Jōmon (\"rope pattern\") pottery.",
+      "縄文の人たちは、季節に合わせて行動していたと考えられています。":
+        "The Jōmon people are thought to have lived by the seasons.",
+      "春は山の植物、夏は魚、秋は木の実をとり、冬は森で動物を狩りました。":
+        "They gathered mountain plants in spring, caught fish in summer, collected nuts in autumn, and in winter hunted animals in the forest.",
+      "家は、地面を掘って柱を立て、屋根をかけたものでした。":
+        "Their houses were made by digging into the ground, setting up posts, and putting a roof over them.",
+      "こうした家が集まって、ムラができました。":
+        "These houses came together to form villages.",
+      "中国では、1万年近く前にはもう米作りが始まっていました。":
+        "In China, rice growing had already begun nearly 10,000 years ago.",
+      "ところが、日本で米作りが始まったのは、縄文時代の終わりごろです。":
+        "But rice growing only began in Japan around the end of the Jōmon period.",
+      "どうしてそんなに時間がかかったのでしょうか。":
+        "Why did it take so long?",
+      "一つの考え方は、山や海に食べ物がたくさんあったので、田んぼを作る必要がなかった、というものです。":
+        "One idea is that the mountains and sea had plenty of food, so there was no need to make rice paddies.",
+      "縄文の人たちは、「土偶」という人の形をした焼き物も作りました。":
+        "The Jōmon people also made human-shaped clay figures called dogū.",
+      "何に使われたのかは、正確には分かっていません。":
+        "Nobody knows exactly what they were used for.",
+      "でも、お祈りに使われたと考える人が多いです。":
+        "But many people think they were used in prayer.",
+      "青森県の三内丸山遺跡では、約5900年前から1700年ほど、たくさんの人が暮らしていました。":
+        "At the Sannai-Maruyama Site in Aomori, many people lived for about 1,700 years, starting around 5,900 years ago.",
+      "2021年には、北海道と北東北のほかの縄文遺跡と一緒に、世界遺産になりました。":
+        "In 2021, together with other Jōmon sites in Hokkaido and northern Tōhoku, it became a World Heritage Site.",
+      "ここでは今、土偶作りなどを体験することもできます。":
+        "Today you can even try things like making clay figurines (dogū) there.",
+      "教科書の最初のページにある時代を、自分の目で見に行ってみるのも楽しいかもしれません。":
+        "It might be fun to go and see the era on the first page of the textbook with your own eyes.",
+    },
+    translationPractice: [
+      "土器は、土で形を作って、火で焼いた入れ物です。",
+      "土器があれば、食べ物を煮ることができます。",
+      "縄文の人たちは、季節に合わせて行動していたと考えられています。",
+      "ところが、日本で米作りが始まったのは、縄文時代の終わりごろです。",
+      "ここでは今、土偶作りなどを体験することもできます。",
+      "何に使われたのかは、正確には分かっていません。",
+    ],
+    quiz: {
+      cloze: [
+        {
+          before: "人々は、食べ物になる大きな動物を",
+          after: "、歩いて日本にやってきました。",
+          options: ["追いかけて", "煮て", "掘って", "伝わって"],
+          answer: 0,
+          explanation: "動物のあとをついて行くことを「追いかける」といいます。",
+        },
+        {
+          before: "土器は、土で形を作って、火で",
+          after: "入れ物です。",
+          options: ["掘った", "焼いた", "狩った", "追いかけた"],
+          answer: 1,
+          explanation: "土で作った形を火に入れて、かたくすることを「焼く」といいます。",
+        },
+        {
+          before: "土器があれば、食べ物を",
+          after: "ことができます。",
+          options: ["掘る", "狩る", "煮る", "建てる"],
+          answer: 2,
+          explanation: "土器に水と食べ物を入れて火にかけるので「煮る」。",
+        },
+        {
+          before: "土器の表面には、縄を使ってつけた",
+          after: "が多いので、「縄文土器」と呼ばれています。",
+          options: ["屋根", "季節", "柱", "模様"],
+          answer: 3,
+          explanation: "表面にある線や形のデザインを「模様」といいます。",
+        },
+        {
+          before: "縄文の人たちは、季節に合わせて",
+          after: "していたと考えられています。",
+          options: ["行動", "正確", "必要", "表面"],
+          answer: 0,
+          explanation: "季節によって、することを変えていたので「行動する」。",
+        },
+        {
+          before: "家は、地面を",
+          after: "柱を立て、屋根をかけたものです。",
+          options: ["煮て", "焼いて", "掘って", "追いかけて"],
+          answer: 2,
+          explanation: "地面に穴を作ることを「掘る」といいます。",
+        },
+        {
+          before: "何に使われたのかは、",
+          after: "には分かっていません。",
+          options: ["必要", "正確", "行動", "体験"],
+          answer: 1,
+          explanation: "「正確には分からない」で「はっきりとは分からない」。",
+        },
+        {
+          before: "ここでは今、土偶作りなどを",
+          after: "することもできます。",
+          options: ["正確", "必要", "体験", "表面"],
+          answer: 2,
+          explanation: "自分で実際にやってみることを「体験する」といいます。",
+        },
+      ],
+      reading: [
+        {
+          question: "昔の人々は、どうやって日本にやってきましたか。日本はその後、どうなりましたか。",
+          answer:
+            "日本の一部が大陸とつながっていた時に、食べ物になる大きな動物を追いかけて、歩いてやってきた。その後、地球が暖かくなって海の水が増え、日本は今のような島になった。",
+          hints: ["大陸", "つながる", "追いかける", "地球", "島"],
+        },
+        {
+          question: "土器ができて、食べ物はどう変わりましたか。",
+          answer:
+            "食べ物を煮られるようになった。かたい木の実や貝も食べやすくなり、食べられる物がずっと増えた。",
+          hints: ["煮る", "木の実", "貝", "食べやすい", "増える"],
+        },
+        {
+          question: "「縄文土器」という名前は、どこから来ましたか。",
+          answer: "土器の表面に、縄を使ってつけた模様が多いから。",
+          hints: ["表面", "縄", "模様"],
+        },
+        {
+          question: "縄文の人たちは、一年をどのように暮らしていましたか。",
+          answer:
+            "季節に合わせて行動していた。春は山の植物、夏は魚、秋は木の実をとり、冬は森で動物を狩った。",
+          hints: ["季節に合わせて", "行動", "春", "夏", "秋", "冬"],
+        },
+        {
+          question: "中国では米作りが早く始まったのに、日本で始まるまで時間がかかったのはどうしてだと考えられていますか。",
+          answer:
+            "山や海に食べ物がたくさんあったので、田んぼを作る必要がなかったから、という考え方がある。",
+          hints: ["山や海", "食べ物", "田んぼ", "必要", "考え方"],
+        },
+        {
+          question: "三内丸山遺跡は、どんな場所ですか。記事の中から二つ書いてください。",
+          answer:
+            "①約5900年前から1700年ほど、たくさんの人が暮らしていた場所。②2021年に世界遺産になり、今は土偶作りなどを体験することもできる。",
+          hints: ["暮らす", "世界遺産", "土偶作り", "体験"],
+        },
+      ],
+    },
+  },
 ];

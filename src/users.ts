@@ -62,6 +62,7 @@ export const USERS: User[] = [
     id: "shaun",
     displayName: "Shaun",
     articleIds: [
+      "jomon-jidai",
       "professions-law",
       "homestay-scolding",
       "professions-food",
